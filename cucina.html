@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cucina · Il Segreto di Pulcinella</title>
+<meta name="description" content="Il Segreto di Pulcinella, cocina napolitana en Las Palmas: entrantes, fritos callejeros, ensaladas y pasta casera.">
+<link rel="icon" href="img/logo-tondo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500&family=Libre+Caslon+Text:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--hero:#a2421c;--hero-text:#fbefe0;--sand:#f1e5d1;--ink:#2b1d16;--muted:#6b5546;--jade:#1b6b58;--u:1px;--nu:1px;--m:1px;
+ --serif:'Gloock','Bodoni 72',Didot,Georgia,serif;--sans:'Jost','Futura','Century Gothic',system-ui,sans-serif;--it:'Libre Caslon Text',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--sand)}
+body{color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#story{height:640vh;height:640svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--sand)}
+.lay{position:absolute;inset:0;will-change:transform}
+.p-hero{z-index:1;background:var(--hero);color:var(--hero-text)}
+.p-sandbg{z-index:2;background:var(--sand)}
+#dish{z-index:3;pointer-events:none}
+#dish img{position:absolute;left:0;top:0;will-change:transform,opacity;filter:drop-shadow(0 calc(30*var(--u)) calc(36*var(--u)) rgba(60,25,8,.38)) drop-shadow(0 calc(6*var(--u)) calc(8*var(--u)) rgba(60,25,8,.25));opacity:0}
+.p-sand{z-index:4;color:var(--ink);pointer-events:none}
+.p-sand a,.p-sand button{pointer-events:auto}
+.frame{position:absolute;left:50%;top:50%;width:calc(1440*var(--u));height:calc(900*var(--u));transform:translate(-50%,-50%)}
+.u{position:absolute}
+/* navs */
+.nav{position:absolute;inset:0 0 auto 0;height:calc(110*var(--nu));z-index:5}
+.logo{position:absolute;left:calc(55*var(--nu));top:calc(22*var(--nu));display:block}
+.logo b{display:block;font-family:var(--serif);font-weight:400;font-size:calc(50*var(--nu));line-height:.82;letter-spacing:-.01em}
+.logo i{display:block;font-family:var(--it);font-size:calc(17*var(--nu));margin:calc(8*var(--nu)) 0 0 calc(22*var(--nu))}
+.links{position:absolute;left:calc(560*var(--nu));top:calc(44*var(--nu));display:flex;gap:calc(40*var(--nu));font-weight:500;font-size:calc(17*var(--nu));letter-spacing:.14em}
+.links a{padding-bottom:calc(10*var(--nu));border-bottom:2px solid transparent}.links a[aria-current]{border-color:currentColor}
+.npill{position:absolute;right:calc(130*var(--nu));top:calc(28*var(--nu));height:calc(50*var(--nu));padding:0 calc(26*var(--nu));display:flex;align-items:center;gap:calc(14*var(--nu));border:2px solid currentColor;border-radius:99px;font-weight:500;font-size:calc(17*var(--nu));letter-spacing:.14em;white-space:nowrap}
+.npill svg,.sq svg{width:calc(19*var(--nu));height:calc(19*var(--nu));fill:none;stroke:currentColor;stroke-width:2}
+.lang{position:absolute;right:calc(50*var(--nu));top:calc(40*var(--nu));display:flex;gap:calc(6*var(--nu));font-weight:500;font-size:calc(14*var(--nu));letter-spacing:.1em}
+.lang button{opacity:.55}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.sand-nav .logo{left:calc(47*var(--nu));top:calc(24*var(--nu))}.sand-nav .logo b{font-size:calc(44*var(--nu))}.sand-nav .logo i{font-size:calc(15*var(--nu));margin-top:calc(6*var(--nu))}
+.ntitle{position:absolute;left:50%;top:calc(42*var(--nu));transform:translateX(-50%);font-weight:500;font-size:calc(19*var(--nu));letter-spacing:.2em;white-space:nowrap}
+.sand-nav .npill{right:calc(174*var(--nu));height:calc(44*var(--nu));border-width:1.5px;font-size:calc(15*var(--nu))}
+.sq{position:absolute;right:calc(106*var(--nu));top:calc(28*var(--nu));width:calc(50*var(--nu));height:calc(44*var(--nu));border-radius:6px;background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:center}
+.sand-nav .lang{right:calc(30*var(--nu))}
+/* hero copy */
+.rail{left:calc(60*var(--u));top:calc(188*var(--u));width:calc(16*var(--u));height:calc(560*var(--u));font-weight:500;font-size:calc(16*var(--u));letter-spacing:.14em}
+.rail span{position:absolute;left:50%;transform:translateX(-50%) rotate(-90deg);white-space:nowrap}
+.rail i{position:absolute;left:50%;width:1.5px;background:currentColor;opacity:.9}
+.over{left:calc(168*var(--u));top:calc(188*var(--u));font-weight:500;font-size:calc(28*var(--u));letter-spacing:.16em}
+h1{left:calc(163*var(--u));top:calc(222*var(--u));font-family:var(--serif);font-weight:400;font-size:calc(116*var(--u));line-height:calc(101*var(--u));letter-spacing:-.005em;white-space:nowrap}
+h1 span{display:block;overflow:hidden;padding-top:calc(14*var(--u));margin-top:calc(-14*var(--u))}h1 span i{display:block;font-style:normal}
+.body{left:calc(168*var(--u));top:calc(574*var(--u));font-size:calc(28*var(--u));line-height:calc(34*var(--u));letter-spacing:.01em}
+.cta{left:calc(168*var(--u));top:calc(673*var(--u));height:calc(69*var(--u));padding:0 calc(34*var(--u));display:flex;align-items:center;gap:calc(14*var(--u));border-radius:99px;background:var(--hero-text);color:var(--hero);font-weight:500;font-size:calc(19*var(--u));letter-spacing:.14em;white-space:nowrap;transition:transform .35s cubic-bezier(.25,.75,.2,1)}
+.cta:hover{transform:translateY(-2px)}.cta svg{width:calc(22*var(--u));height:calc(22*var(--u));fill:none;stroke:currentColor;stroke-width:2}
+.marks{left:calc(663*var(--u));top:calc(813*var(--u));display:flex;align-items:center;gap:calc(24*var(--u))}
+.marks b{width:calc(52*var(--u));height:3px;border-radius:2px;background:currentColor}.marks i{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;opacity:.85}
+.pager{position:absolute;right:calc(50*var(--nu));top:50%;transform:translateY(-62%);display:flex;flex-direction:column;gap:calc(17*var(--nu));z-index:6}
+.pager i{width:calc(12*var(--nu));height:calc(12*var(--nu));border-radius:50%;border:1.5px solid currentColor}.pager i.on{background:currentColor}
+/* sand copy */
+.h2{left:calc(45*var(--u));top:calc(112*var(--u));font-family:var(--serif);font-weight:400;font-size:calc(58*var(--u));line-height:calc(54*var(--u));white-space:nowrap;opacity:0}
+.h2 small{display:block;font-family:var(--sans);font-weight:500;font-size:calc(16*var(--u));letter-spacing:.2em;line-height:1.4;margin-bottom:calc(12*var(--u))}
+.h2 p{font-family:var(--sans);font-size:calc(19*var(--u));line-height:1.5;margin-top:calc(18*var(--u));white-space:normal;width:calc(380*var(--u));color:var(--muted)}
+.s3{left:0;right:0;top:calc(84*var(--u));text-align:center;opacity:0}
+.s3 .n{font-weight:500;font-size:calc(18*var(--u));letter-spacing:.2em}.s3 .t{font-weight:500;font-size:calc(20*var(--u));letter-spacing:.2em;margin-top:calc(12*var(--u))}
+.s3 h2{font-family:var(--serif);font-weight:400;font-size:calc(74*var(--u));line-height:1;margin-top:calc(18*var(--u));white-space:nowrap}
+#reserve{left:calc(523*var(--u));top:calc(708*var(--u));width:calc(398*var(--u));height:calc(64*var(--u));border:2px solid var(--ink);border-radius:99px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:calc(28*var(--u));letter-spacing:.01em;background:var(--sand);opacity:0}
+/* labels */
+#labels{position:absolute;inset:0;pointer-events:none;z-index:5}
+#labels svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#labels path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke}
+#labels circle{fill:var(--ink)}
+#labels span{position:absolute;font-family:var(--it);font-style:italic;white-space:nowrap;line-height:1;opacity:0}
+/* menu grid after the story */
+.menu{position:relative;z-index:1;background:var(--sand);padding:clamp(60px,8vw,110px) clamp(18px,5vw,80px)}
+.menu .hd{max-width:1240px;margin:0 auto 34px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.menu .hd h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,66px);line-height:1}
+.menu .hd p{font-family:var(--it);font-style:italic;font-size:clamp(16px,1.5vw,20px);color:var(--muted);max-width:30em}
+.cats{max-width:1240px;margin:0 auto 26px;display:flex;flex-wrap:wrap;gap:10px}
+.cats button{height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);font-weight:500;font-size:14px;letter-spacing:.14em}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--sand)}
+.grid{list-style:none;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.grid li{background:#f8eedd;border:1px solid rgba(43,29,22,.1);border-radius:22px;padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.grid .ph{height:210px;display:flex;align-items:center;justify-content:center;margin:-4px 0 6px}
+.grid .ph img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(60,25,8,.3));transition:transform .6s cubic-bezier(.25,.75,.2,1)}
+.grid li:hover .ph img{transform:rotate(-4deg) scale(1.04)}
+.grid .ph.no{border-radius:16px;background:radial-gradient(circle,#fff6e6,#eadbc2);font-family:var(--serif);font-size:26px;color:var(--hero);text-align:center;padding:0 14px}
+.grid .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.grid h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.1}
+.grid .pr{font-weight:500;color:var(--hero);white-space:nowrap}
+.grid p{font-size:15px;line-height:1.5;color:var(--muted)}
+.foot{background:var(--hero);color:var(--hero-text);text-align:center;padding:70px 20px}
+.foot h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1}
+.foot p{margin:14px 0 26px;font-size:17px;line-height:1.6}
+.foot a.b{display:inline-flex;height:56px;align-items:center;padding:0 30px;border-radius:99px;background:var(--hero-text);color:var(--hero);font-weight:500;letter-spacing:.14em;margin:0 6px 10px}
+.foot a.o{background:none;color:var(--hero-text);box-shadow:inset 0 0 0 2px var(--hero-text)}
+/* entrance */
+body.pre .ent{opacity:0}
+/* phone */
+@media (max-aspect-ratio:1/1),(max-width:560px){
+ #labels span{background:rgba(240,226,206,.88);padding:3px 7px;border-radius:4px}
+ .frame{left:0;top:0;transform:none;width:100%;height:100%}
+ .nav{height:calc(76*var(--m))}
+ .logo{left:calc(20*var(--m));top:calc(18*var(--m))}.logo b,.sand-nav .logo b{font-size:calc(30*var(--m))}.logo i,.sand-nav .logo i{font-size:calc(11*var(--m));margin:calc(5*var(--m)) 0 0 calc(12*var(--m))}
+ .links,.sand-nav .npill{display:none}
+ .hero-nav .npill{right:calc(20*var(--m));top:calc(20*var(--m));height:calc(36*var(--m));padding:0 calc(14*var(--m));font-size:calc(12*var(--m));gap:calc(8*var(--m))}
+ .hero-nav .npill svg{width:calc(14*var(--m));height:calc(14*var(--m))}
+ .lang{right:calc(20*var(--m));top:calc(62*var(--m));font-size:calc(12*var(--m));gap:10px}
+ .ntitle{left:calc(20*var(--m));top:calc(88*var(--m));transform:none;font-size:calc(11*var(--m))}
+ .sq{right:calc(20*var(--m));top:calc(20*var(--m));width:calc(40*var(--m));height:calc(36*var(--m))}.sand-nav .lang{gap:10px;right:calc(70*var(--m));top:calc(30*var(--m))}
+ .rail{left:calc(10*var(--m));top:calc(112*var(--m));height:calc(300*var(--m));font-size:calc(10*var(--m))}
+ .over{left:calc(36*var(--m));top:calc(112*var(--m));font-size:calc(15*var(--m))}
+ h1{left:calc(34*var(--m));top:calc(134*var(--m));font-size:calc(60*var(--m));line-height:calc(54*var(--m))}
+ h1 span{padding-top:calc(8*var(--m));margin-top:calc(-8*var(--m))}
+ .body{left:calc(36*var(--m));top:calc(318*var(--m));font-size:calc(15*var(--m));line-height:calc(20*var(--m))}
+ .cta{left:calc(36*var(--m));top:calc(372*var(--m));height:calc(46*var(--m));padding:0 calc(20*var(--m));font-size:calc(12*var(--m));gap:calc(8*var(--m))}
+ .cta svg{width:calc(15*var(--m));height:calc(15*var(--m))}
+ .pager{right:calc(14*var(--m));top:calc(260*var(--m));transform:none;gap:calc(12*var(--m))}.pager i{width:8px;height:8px}
+ .marks{left:50%;top:auto;bottom:calc(18*var(--m));transform:translateX(-50%);gap:calc(14*var(--m))}.marks b{width:calc(32*var(--m))}.marks i{width:5px;height:5px}
+ .h2{left:calc(20*var(--m));top:calc(110*var(--m));font-size:calc(34*var(--m));line-height:calc(33*var(--m))}
+ .h2 small{font-size:calc(11*var(--m))}.h2 p{display:none}
+ .s3{top:calc(122*var(--m));padding:0 16px}.s3 .n{font-size:calc(11*var(--m))}.s3 .t{font-size:calc(12*var(--m));margin-top:calc(8*var(--m))}
+ .s3 h2{font-size:calc(31*var(--m));white-space:normal;margin-top:calc(10*var(--m))}
+ #reserve{left:50%;top:auto;bottom:calc(28*var(--m));transform:translateX(-50%);width:calc(240*var(--m));height:calc(48*var(--m));font-size:calc(18*var(--m))}
+}
+@media (prefers-reduced-motion:reduce){.cta,.grid img{transition:none}}
+</style>
+</head>
+<body class="pre">
+<main id="story">
+ <div class="stage" id="stage">
+  <section class="lay p-hero" id="pHero">
+   <header class="nav hero-nav">
+    <a class="logo ent" href="index.html" aria-label="Il Segreto di Pulcinella"><b>PULCINELLA</b><i data-i="tag"></i></a>
+    <nav class="links ent" aria-label="Main"><a href="index.html" data-i="n1"></a><a href="cucina.html" aria-current="page" data-i="n2"></a><a href="pizze.html" data-i="n3"></a><a href="menu.html#/contatti" data-i="n4"></a></nav>
+    <a class="npill ent" href="tel:+34928318589"><span data-i="book"></span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    <div class="lang ent"><button data-l="es">ES</button><button data-l="it">IT</button><button data-l="en">EN</button></div>
+   </header>
+   <div class="frame">
+    <div class="u rail ent" aria-hidden="true"><span style="top:10px">01</span><i style="top:62px;height:175px"></i><span style="top:312px" data-i="sec"></span><i style="top:397px;height:157px"></i></div>
+    <p class="u over ent" data-i="over"></p>
+    <h1 class="u"><span><i class="ent l1" data-i="h1a"></i></span><span><i class="ent l2" data-i="h1b"></i></span><span><i class="ent l3" data-i="h1c"></i></span></h1>
+    <p class="u body ent" data-h="body"></p>
+    <a class="u cta ent" href="#menu"><span data-i="cta"></span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <div class="u marks ent" aria-hidden="true"><b></b><i></i><i></i></div>
+   </div>
+  </section>
+  <div class="lay p-sandbg" id="pSandbg"></div>
+  <div class="lay" id="dish"></div>
+  <section class="lay p-sand" id="pSand">
+   <header class="nav sand-nav">
+    <a class="logo" href="index.html" aria-label="Il Segreto di Pulcinella"><b>PULCINELLA</b><i data-i="tag"></i></a>
+    <p class="ntitle" data-i="ntitle"></p>
+    <a class="npill" href="tel:+34928318589"><span data-i="book"></span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    <a class="sq" href="#menu" aria-label="Menu"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg></a>
+    <div class="lang"><button data-l="es">ES</button><button data-l="it">IT</button><button data-l="en">EN</button></div>
+   </header>
+   <div class="frame">
+    <div class="u h2" id="h2a"><small data-i="k1"></small><span data-h="t1"></span><p data-i="p1"></p></div>
+    <div class="u h2" id="h2b"><small data-i="k2"></small><span data-h="t2"></span><p data-i="p2"></p></div>
+    <div class="u h2" id="h2c"><small data-i="k3"></small><span data-h="t3"></span><p data-i="p3"></p></div>
+    <div class="u s3" id="s3"><p class="n">03</p><p class="t" data-i="s3t"></p><h2 data-i="s3h"></h2></div>
+    <a class="u" id="reserve" href="tel:+34928318589" data-i="res"></a>
+   </div>
+   <div id="labels"><svg id="lsvg"></svg></div>
+  </section>
+  <div class="pager" id="pager" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+ </div>
+</main>
+<section class="menu" id="menu">
+ <div class="hd"><h2 data-i="mh"></h2><p data-i="mp"></p></div>
+ <div class="cats" id="cats"></div>
+ <ul class="grid" id="grid"></ul>
+</section>
+<section class="foot"><h2 data-i="fh"></h2><p>Calle José Franchy Roca, 34 · Las Palmas de Gran Canaria · +34 928 318 589</p><a class="b" href="tel:+34928318589" data-i="res"></a><a class="b o" href="pizze.html" data-i="fp"></a></section>
+<script>
+{
+const MENU=[{"id": "entrantes", "name": {"it": "Antipasti e fritti", "es": "Entrantes", "en": "Starters & fritti"}, "sub": {"it": "Il cibo di strada di Napoli", "es": "La comida callejera de Nápoles", "en": "The street food of Naples"}, "items": [{"n": "Frittatina", "p": "4,50", "d": {"it": "Timballo di pasta con ragù bianco, piselli, provola, besciamella, parmigiano e pepe nero.", "es": "Timbal de pasta con boloñesa blanca, guisantes, provolone, bechamel, parmesano y pimienta negra.", "en": "Fried pasta timbale with white ragù, peas, provola, béchamel, Parmesan and black pepper."}, "u": {"it": "al pezzo", "es": "por unidad", "en": "each"}, "slug": "frittatina", "cut": "frittatina-x"}, {"n": "Supplì", "p": "4,50", "d": {"it": "Crocchetta di riso con ragù, mozzarella e parmigiano.", "es": "Croqueta de arroz con boloñesa, mozzarella y parmesano.", "en": "Rice croquette with ragù, mozzarella and Parmesan."}, "u": {"it": "al pezzo", "es": "por unidad", "en": "each"}, "slug": "suppli", "cut": "suppli-x"}, {"n": "Crocchè", "p": "4,50", "d": {"it": "Crocchetta di patate con mozzarella affumicata, pecorino, prezzemolo, pepe nero e uovo.", "es": "Croqueta de papa con mozzarella ahumada, pecorino, perejil, pimienta negra y huevo.", "en": "Potato croquette with smoked mozzarella, pecorino, parsley, black pepper and egg."}, "slug": "crocche", "cut": "crocche-x"}, {"n": "Montanarine (2 pz)", "p": "6,50", "d": {"it": "Due pizzette fritte con salsa di pomodoro, parmigiano e basilico.", "es": "Dos bolitas de pizza frita con salsa de tomate, parmesano y albahaca.", "en": "Two fried mini pizzas with tomato sauce, Parmesan and basil."}, "slug": "montanarine-2-pz", "cut": "montanarine-2-pz-x"}, {"n": "Tagliere Pulcinella", "p": "18,50", "d": {"it": "Prosciutto di Parma, mortadella, salame Napoli, mozzarella di bufala, olive, pomodori secchi, carciofi, melanzane sott’olio, taralli e grissini.", "es": "Jamón de Parma, mortadela, salame Napoli, mozzarella di bufala, aceitunas, tomate seco, alcachofas, berenjenas en aceite, taralli y palitos crujientes.", "en": "Parma ham, mortadella, Napoli salami, buffalo mozzarella, olives, sun-dried tomatoes, artichokes, aubergines in oil, taralli and breadsticks."}, "u": {"it": "per 2", "es": "para 2", "en": "for 2"}, "slug": "tagliere-pulcinella", "cut": "tagliere-pulcinella-x"}, {"n": "Provola fritta", "p": "9,90", "d": {"it": "Fetta di provola affumicata fritta su pomodorini e pesto di basilico, con pane casereccio.", "es": "Loncha de provola ahumada frita sobre tomate cherry y pesto de albahaca, con pan casero.", "en": "Fried smoked provola on cherry tomatoes and basil pesto, with homemade bread."}, "slug": "provola-fritta", "cut": "provola-fritta-x"}, {"n": "Sapori di Napoli", "p": "10,00", "d": {"it": "Strisce di pizza fritta con contorni napoletani: zucchine alla scapece, melanzane e pimientos de Padrón saltati con pomodorini e basilico.", "es": "Tiras de pizza frita con guarniciones napolitanas: calabacín con vinagreta de menta, berenjena y pimientos de Padrón salteados con tomate cherry y albahaca.", "en": "Fried pizza strips with Neapolitan sides: courgettes with mint vinaigrette, aubergine and Padrón peppers sautéed with cherry tomatoes and basil."}, "slug": "sapori-di-napoli", "cut": "sapori-di-napoli-x"}, {"n": "Bao alla Genovese", "p": "6,90", "d": {"it": "Pane bao ripieno di ragù alla genovese, maionese alla genovese e parmigiano.", "es": "Pan bao relleno de ragú a la genovese, mayonesa a la genovese y parmesano.", "en": "Bao bun filled with Genovese ragù, Genovese mayonnaise and Parmesan."}, "slug": "bao-alla-genovese", "cut": "bao-alla-genovese-x"}, {"n": "Focaccia Pulcinella", "p": "11,50", "d": {"it": "Spicchi di pizza con rucola, pomodorini, stracciatella di burrata e olio EVO.", "es": "Trozos de pizza con rúcula, tomate cherry, stracciatella de burrata y aceite EVO.", "en": "Pizza slices with rocket, cherry tomatoes, burrata stracciatella and extra virgin olive oil."}, "slug": "focaccia-pulcinella", "cut": "focaccia-pulcinella-x"}, {"n": "Focaccia italiana", "p": "13,90", "d": {"it": "Focaccia con prosciutto di Parma, pomodori secchi, pesto di basilico e stracciatella di burrata.", "es": "Focaccia con jamón de Parma, tomate seco, pesto de albahaca y stracciatella de burrata.", "en": "Focaccia with Parma ham, sun-dried tomatoes, basil pesto and burrata stracciatella."}, "slug": "focaccia-italiana", "cut": "focaccia-italiana-x"}, {"n": "Focaccia bianca", "p": "5,90", "d": {"it": "Base pizza con olio EVO e origano.", "es": "Base de pizza con aceite EVO y orégano.", "en": "Pizza base with extra virgin olive oil and oregano."}, "slug": "focaccia-bianca", "cut": "focaccia-bianca-x"}, {"n": "Bruschetta italiana", "p": "5,90", "d": {"it": "Due fette di pane tostato con pomodorini, aglio, basilico, origano e olio EVO.", "es": "Dos lonchas de pan tostado con tomate cherry, ajo, albahaca, orégano y aceite EVO.", "en": "Two slices of toasted bread with cherry tomatoes, garlic, basil, oregano and olive oil."}, "slug": "bruschetta-italiana", "cut": "bruschetta-italiana-x"}, {"n": "Salchipapa Pulcinella", "p": "9,00", "d": {"it": "Patatine fritte, würstel e formaggio fuso.", "es": "Patatas fritas, würstel y queso fundido.", "en": "Fries, frankfurters and melted cheese."}, "slug": "salchipapa-pulcinella", "cut": "salchipapa-pulcinella-x"}, {"n": "Patatine fritte", "p": "5,00", "d": {"it": "Porzione di patatine fritte.", "es": "Ración de papas fritas.", "en": "A portion of fries."}, "slug": "patatine-fritte", "cut": "patatine-fritte-x"}, {"n": "Pane casereccio", "p": "2,00", "d": {"it": "Tre fette di pane fatto in casa.", "es": "Tres lonchas de pan casero.", "en": "Three slices of homemade bread."}, "slug": "pane-casereccio", "cut": "pane-casereccio-x"}]}, {"id": "insalate", "name": {"it": "Insalate", "es": "Ensaladas", "en": "Salads"}, "sub": {"it": "Fresche e generose", "es": "Frescas y generosas", "en": "Fresh and generous"}, "items": [{"n": "Burrata con pane", "p": "11,50", "d": {"it": "Pane casereccio con burrata, rucola, pomodori arrostiti, granella di pistacchio e miele.", "es": "Pan casero con burrata, rúcula, tomates asados, granillo de pistacho y miel.", "en": "Homemade bread with burrata, rocket, roasted tomatoes, chopped pistachios and honey."}, "slug": "burrata-con-pane", "cut": "burrata-con-pane-x"}, {"n": "Insalata Pulcinella", "p": "11,50", "d": {"it": "Rucola, lattuga, formaggio di capra alla piastra, uvetta, noci, pomodorini arrostiti, crostini e salsa miele e senape.", "es": "Rúcula, lechuga, medallón de queso de cabra a la plancha, pasas, nueces, tomate cherry asado, picatostes y miel-mostaza casera.", "en": "Rocket, lettuce, grilled goat’s cheese, raisins, walnuts, roasted cherry tomatoes, croutons and honey-mustard dressing."}, "slug": "insalata-pulcinella", "cut": "insalata-pulcinella-x"}]}, {"id": "pasta", "name": {"it": "Pasta", "es": "Pasta", "en": "Pasta"}, "sub": {"it": "Fatta in casa", "es": "Hecha en casa", "en": "Made in-house"}, "items": [{"n": "Genovese", "p": "15,90", "d": {"it": "Pasta con ragù di carne sfilacciata e cipolla, parmigiano, basilico e olio EVO.", "es": "Pasta con ragú de carne mechada y cebolla, parmesano, albahaca y aceite EVO.", "en": "Pasta with slow-cooked shredded beef and onion ragù, Parmesan, basil and olive oil."}, "slug": "genovese", "cut": "genovese-x"}, {"n": "Carbonara", "p": "13,50", "d": {"it": "Rigatoni, guanciale, tuorlo d’uovo, pecorino e pepe nero.", "es": "Rigatoni, tiras de guanciale, yema de huevo, pecorino y pimienta negra.", "en": "Rigatoni, guanciale, egg yolk, pecorino and black pepper."}, "slug": "carbonara", "cut": "carbonara-x"}, {"n": "Fusilli al pistacchio", "p": "15,50", "d": {"it": "Fusilli fatti in casa, pesto di pistacchio, mortadella saltata, stracciatella di burrata e granella di pistacchio.", "es": "Fusilli caseros, pesto de pistacho, mortadela salteada, stracciatella de burrata y granillo de pistacho.", "en": "Homemade fusilli, pistachio pesto, sautéed mortadella, burrata stracciatella and chopped pistachios."}, "slug": "fusilli-al-pistacchio", "cut": "fusilli-al-pistacchio-x"}, {"n": "Spaghetti allo Scarpariello", "p": "12,90", "d": {"it": "Pasta fatta in casa con pomodorini, aglio, basilico, parmigiano e olio EVO.", "es": "Pasta casera con tomate cherry, ajo, albahaca, parmesano y aceite EVO.", "en": "Homemade pasta with cherry tomatoes, garlic, basil, Parmesan and olive oil."}, "slug": "spaghetti-allo-scarpariello", "cut": "spaghetti-allo-scarpariello-x"}, {"n": "Tagliatelle alla bolognese", "p": "13,90", "d": {"it": "Tagliatelle al ragù alla bolognese, basilico e parmigiano.", "es": "Tagliatelle con ragú a la boloñesa, albahaca y parmesano.", "en": "Tagliatelle with Bolognese ragù, basil and Parmesan."}, "slug": "tagliatelle-alla-bolognese", "cut": "tagliatelle-alla-bolognese-x"}, {"n": "Gnocchi alla sorrentina", "p": "13,50", "d": {"it": "Gnocchi di patate, salsa di pomodoro, basilico, parmigiano e olio EVO.", "es": "Ñoquis de papa, salsa de tomate, albahaca, parmesano y aceite EVO.", "en": "Potato gnocchi, tomato sauce, basil, Parmesan and olive oil."}, "slug": "gnocchi-alla-sorrentina", "cut": "gnocchi-alla-sorrentina-x"}, {"n": "Pasta alla siciliana", "p": "13,90", "d": {"it": "Fusilli fatti in casa con pomodorini, melanzane, parmigiano e mozzarella affumicata.", "es": "Fusilli caseros con tomate cherry, berenjena, parmesano y mozzarella ahumada.", "en": "Homemade fusilli with cherry tomatoes, aubergine, Parmesan and smoked mozzarella."}, "slug": "pasta-alla-siciliana", "cut": "pasta-alla-siciliana-x"}, {"n": "Tonnarello alla Nerano", "p": "14,00", "d": {"it": "Pasta fatta in casa con zucchine, burro, parmigiano, basilico e olio EVO.", "es": "Pasta casera salteada con calabacín, mantequilla, parmesano y albahaca.", "en": "Homemade pasta with courgettes, butter, Parmesan, basil and olive oil."}, "slug": "tonnarello-alla-nerano", "cut": "tonnarello-alla-nerano-x"}, {"n": "Tonnarello amalfitano", "p": "14,90", "d": {"it": "Pasta fatta in casa con burro, alici e stracciatella di burrata al limone.", "es": "Pasta casera con mantequilla, anchoa y stracciatella de burrata al limón.", "en": "Homemade pasta with butter, anchovies and lemon-scented burrata stracciatella."}, "slug": null, "cut": null}, {"n": "Paccheri ai frutti di mare", "p": "17,50", "d": {"it": "Paccheri con cozze, calamari, gamberi, pomodorini e prezzemolo.", "es": "Paccheri con mejillones, calamar, langostino, tomate cherry y perejil.", "en": "Paccheri with mussels, squid, prawns, cherry tomatoes and parsley."}, "slug": "paccheri-ai-frutti-di-mare", "cut": "paccheri-ai-frutti-di-mare-x"}]}, {"id": "rosse", "name": {"it": "Pizze rosse", "es": "Pizzas rojas", "en": "Red pizzas"}, "sub": {"it": "Con il pomodoro", "es": "Con tomate", "en": "With tomato"}, "items": [{"n": "Regina Margherita", "p": "10,00", "d": {"it": "Pomodoro, fior di latte, basilico, parmigiano e olio EVO.", "es": "Tomate, fior di latte, albahaca, parmesano y aceite EVO.", "en": "Tomato, fior di latte, basil, Parmesan and olive oil."}, "slug": "regina-margherita", "cut": null}, {"n": "Marinara", "p": "8,90", "d": {"it": "Pomodoro, origano, aglio, basilico e olio EVO.", "es": "Tomate, orégano, ajo, albahaca y aceite EVO.", "en": "Tomato, oregano, garlic, basil and olive oil."}, "slug": null, "cut": null}, {"n": "Diavola", "p": "12,50", "d": {"it": "Pomodoro, mozzarella, spianata piccante, parmigiano, basilico e olio EVO.", "es": "Tomate, mozzarella, spianata picante, parmesano, albahaca y aceite EVO.", "en": "Tomato, mozzarella, spicy spianata salami, Parmesan, basil and olive oil."}, "slug": "diavola", "cut": null}, {"n": "Capricciosa", "p": "13,50", "d": {"it": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, olive nere, basilico e parmigiano.", "es": "Tomate, mozzarella, jamón cocido, champiñones, alcachofa, aceitunas negras, albahaca y parmesano.", "en": "Tomato, mozzarella, cooked ham, mushrooms, artichoke, black olives, basil and Parmesan."}, "slug": "capricciosa", "cut": null}, {"n": "Napoli", "p": "12,90", "d": {"it": "Pomodoro, mozzarella, olive nere, alici, basilico, origano e olio EVO.", "es": "Tomate, mozzarella, aceitunas negras, anchoa, albahaca, orégano y aceite EVO.", "en": "Tomato, mozzarella, black olives, anchovies, basil, oregano and olive oil."}, "slug": "napoli", "cut": null}, {"n": "Provola e pepe", "p": "11,90", "d": {"it": "Pomodoro, provola affumicata, pepe nero, parmigiano, basilico e olio EVO.", "es": "Tomate, provola ahumada, pimienta negra, parmesano, albahaca y aceite EVO.", "en": "Tomato, smoked provola, black pepper, Parmesan, basil and olive oil."}, "slug": "provola-e-pepe", "cut": null}, {"n": "La Norma", "p": "14,50", "d": {"it": "Pomodoro, mozzarella, melanzane, parmigiano, ricotta, basilico e olio EVO.", "es": "Salsa de tomate, mozzarella, berenjena, parmesano, requesón italiano, albahaca y aceite EVO.", "en": "Tomato, mozzarella, aubergine, Parmesan, ricotta, basil and olive oil."}, "slug": null, "cut": null}, {"n": "Calzone Pulcinella al forno", "p": "12,90", "d": {"it": "Calzone al forno con ricotta, salame Napoli dolce, pepe nero, parmigiano, provola affumicata e basilico.", "es": "Calzone al horno relleno de requesón, salami dulce Napoli, pimienta negra, parmesano, provola ahumada y albahaca.", "en": "Baked calzone with ricotta, mild Napoli salami, black pepper, Parmesan, smoked provola and basil."}, "slug": "calzone-pulcinella-al-forno", "cut": null}, {"n": "Calzone napoletano fritto", "p": "13,50", "d": {"it": "Calzone fritto con ricotta, salame Napoli dolce, provola affumicata, pomodoro, parmigiano, pepe nero e basilico.", "es": "Calzone frito relleno de requesón, salami Napoli dulce, provola ahumada, tomate, parmesano, pimienta negra y albahaca.", "en": "Fried calzone with ricotta, mild Napoli salami, smoked provola, tomato, Parmesan, black pepper and basil."}, "slug": "calzone-napoletano-fritto", "cut": null}]}, {"id": "bianche", "name": {"it": "Pizze bianche", "es": "Pizzas blancas", "en": "White pizzas"}, "sub": {"it": "Senza pomodoro", "es": "Sin tomate", "en": "No tomato"}, "items": [{"n": "Partenopea", "p": "16,90", "d": {"it": "Salsiccia e friarielli: friarielli napoletani, salsiccia, provola affumicata, crema di grana, taralli sugna e pepe e pepe nero.", "es": "Salsiccia e friarielli: grelos napolitanos, salchicha napolitana, provola ahumada, crema de grana, rosquitos de manteca y pimienta negra.", "en": "Sausage and friarielli: Neapolitan greens, Neapolitan sausage, smoked provola, grana cream, lard taralli and black pepper."}, "win": 1, "slug": "partenopea", "cut": null}, {"n": "Parma", "p": "16,50", "d": {"it": "Mozzarella, pomodorini, rucola, prosciutto di Parma, scaglie di grana e olio EVO.", "es": "Mozzarella, tomate cherry, rúcula, jamón de Parma, láminas de grana y aceite EVO.", "en": "Mozzarella, cherry tomatoes, rocket, Parma ham, grana shavings and olive oil."}, "slug": "parma", "cut": null}, {"n": "Quattro formaggi", "p": "13,90", "d": {"it": "Mozzarella, provola affumicata, gorgonzola, parmigiano, basilico e olio EVO.", "es": "Mozzarella, provola ahumada, gorgonzola, parmesano, albahaca y aceite EVO.", "en": "Mozzarella, smoked provola, gorgonzola, Parmesan, basil and olive oil."}, "slug": "quattro-formaggi", "cut": null}, {"n": "Vegetariana", "p": "14,90", "d": {"it": "Mozzarella, funghi, melanzane fritte, pomodorini, olive nere, zucchine fritte, basilico e olio EVO.", "es": "Mozzarella, champiñones, berenjena frita, tomate cherry, aceitunas negras, calabacín frito, albahaca y aceite EVO.", "en": "Mozzarella, mushrooms, fried aubergine, cherry tomatoes, black olives, fried courgette, basil and olive oil."}, "slug": "vegetariana", "cut": null}, {"n": "Amalfitana", "p": "14,90", "d": {"it": "Mozzarella, pomodorini, alici, stracciatella di burrata al limone e olio EVO.", "es": "Mozzarella, tomate cherry, anchoa, stracciatella de burrata al limón y aceite EVO.", "en": "Mozzarella, cherry tomatoes, anchovies, lemon-scented burrata stracciatella and olive oil."}, "slug": "amalfitana", "cut": null}, {"n": "Tonno e cipolla", "p": "12,90", "d": {"it": "Mozzarella, tonno, cipolla rossa, basilico e olio EVO.", "es": "Mozzarella, atún, cebolla morada, albahaca y aceite EVO.", "en": "Mozzarella, tuna, red onion, basil and olive oil."}, "slug": "tonno-e-cipolla", "cut": null}, {"n": "Würstel e patatine", "p": "12,50", "d": {"it": "Mozzarella, würstel e patatine fritte.", "es": "Mozzarella, salchicha (würstel) y patatas fritas.", "en": "Mozzarella, frankfurters and fries."}, "slug": "wurstel-e-patatine", "cut": null}]}, {"id": "special", "name": {"it": "Pizze speciali", "es": "Pizzas especiales", "en": "Special pizzas"}, "sub": {"it": "Le idee del pizzaiolo", "es": "Las ideas del pizzero", "en": "The pizzaiolo’s ideas"}, "items": [{"n": "La Mortazza", "p": "16,50", "d": {"it": "Base al pesto di pistacchio, mozzarella, mortadella e stracciatella di burrata.", "es": "Base de pesto de pistacho, mozzarella, mortadela italiana y stracciatella de burrata.", "en": "Pistachio pesto base, mozzarella, mortadella and burrata stracciatella."}, "slug": "la-mortazza", "cut": null}, {"n": "Pizza alla Carbonara", "p": "14,90", "d": {"it": "Mozzarella, guanciale, uovo pastorizzato, pecorino e pepe nero.", "es": "Mozzarella, tiras de guanciale, huevo pasteurizado, pecorino y pimienta negra.", "en": "Mozzarella, guanciale, pasteurised egg, pecorino and black pepper."}, "slug": "pizza-alla-carbonara", "cut": null}, {"n": "Tartufami", "p": "15,50", "d": {"it": "Crema di tartufo fatta in casa, funghi, salsiccia, parmigiano, basilico e olio EVO.", "es": "Crema de trufa casera, champiñones, salchicha italiana, parmesano, albahaca y aceite EVO.", "en": "Homemade truffle cream, mushrooms, Italian sausage, Parmesan, basil and olive oil."}, "slug": "tartufami", "cut": null}, {"n": "Millennium", "p": "18,00", "d": {"it": "Pizza a quattro punte ripiene: prosciutto cotto, salame piccante, ricotta, funghi, rucola, pomodorini, mozzarella di bufala e parmigiano.", "es": "Pizza de 4 ángulos rellenos: jamón cocido, salami picante, requesón, champiñones, rúcula, tomate cherry, mozzarella de búfala y parmesano.", "en": "Four-cornered stuffed pizza: cooked ham, spicy salami, ricotta, mushrooms, rocket, cherry tomatoes, buffalo mozzarella and Parmesan."}, "slug": "millennium", "cut": null}, {"n": "Pizza bolognese", "p": "14,50", "d": {"it": "Base di ragù alla bolognese, fior di latte, basilico, gocce di ricotta e parmigiano.", "es": "Base de ragú a la boloñesa, fior di latte, albahaca, gotas de requesón y parmesano.", "en": "Bolognese ragù base, fior di latte, basil, dollops of ricotta and Parmesan."}, "slug": "pizza-bolognese", "cut": null}, {"n": "La Valtellina", "p": "15,50", "d": {"it": "Mozzarella, gorgonzola, funghi misti e speck.", "es": "Mozzarella, gorgonzola, setas mixtas y speck.", "en": "Mozzarella, gorgonzola, mixed mushrooms and speck."}, "slug": null, "cut": null}]}, {"id": "dolci", "name": {"it": "Dolci e bambini", "es": "Postres y niños", "en": "Desserts & kids"}, "sub": {"it": "Per chiudere in dolcezza", "es": "Para terminar con dulzura", "en": "To finish on a sweet note"}, "items": [{"n": "Babà napoletano", "p": "5,50", "d": {"it": "Pan di spagna soffice bagnato nello sciroppo al rum, tipico di Napoli.", "es": "Bizcocho esponjoso mojado en almíbar de ron, típico napolitano.", "en": "Soft sponge cake soaked in rum syrup, a Neapolitan classic."}, "slug": "baba-napoletano", "cut": null}, {"n": "Tiramisù classico", "p": "5,90", "d": {"it": "Mascarpone, uovo, cacao e savoiardi.", "es": "Mascarpone, huevo, cacao y bizcochos savoiardi.", "en": "Mascarpone, egg, cocoa and savoiardi biscuits."}, "slug": "tiramisu-classico", "cut": null}, {"n": "Vasetto cheesecake", "p": "6,90", "d": {"it": "Base di biscotto e crema cheesecake: scegli tu il topping!", "es": "Base de galleta María y crema de cheesecake: ¡elige tu topping!", "en": "Biscuit base and cheesecake cream: pick your topping!"}, "slug": "vasetto-cheesecake", "cut": null}, {"n": "Pizza Nutella", "p": "8,90", "d": {"it": "Impasto di pizza con Nutella e biscotto sbriciolato.", "es": "Masa de pizza con Nutella y galleta triturada.", "en": "Pizza dough with Nutella and crumbled biscuit."}, "slug": "pizza-nutella", "cut": null}, {"n": "Pizza Mickey Mouse", "p": "9,90", "d": {"it": "Pomodoro, mozzarella e basilico a forma di Topolino, con succo di pesca o acqua e disegni da colorare.", "es": "Tomate, mozzarella y albahaca en forma de Mickey Mouse, con zumo de melocotón o agua y dibujos para pintar.", "en": "Tomato, mozzarella and basil in a Mickey Mouse shape, with peach juice or water and colouring sheets."}, "u": {"it": "menù bimbi", "es": "menú infantil", "en": "kids"}, "slug": "pizza-mickey-mouse", "cut": null}, {"n": "Pasta al pomodoro", "p": "9,90", "d": {"it": "Pasta al pomodoro con succo di pesca o acqua, disegni e colori.", "es": "Pasta con salsa de tomate, zumo de melocotón o agua, dibujos y colores para pintar.", "en": "Pasta with tomato sauce, peach juice or water, colouring sheets and crayons."}, "u": {"it": "menù bimbi", "es": "menú infantil", "en": "kids"}, "slug": "pasta-al-pomodoro", "cut": null}]}];
+const T={
+ tag:['cucina napoletana','cocina napolitana','neapolitan kitchen'],n1:['HOME','INICIO','HOME'],n2:['CUCINA','COCINA','KITCHEN'],n3:['PIZZE','PIZZAS','PIZZAS'],n4:['CONTATTI','CONTACTO','CONTACT'],book:['PRENOTA','RESERVAR','BOOK NOW'],
+ sec:['SEZIONE 01','SECCIÓN 01','SECTION 01'],over:['ANTIPASTI','ENTRANTES','STARTERS'],h1a:['AMORE AL','AMOR AL','LOVE AT'],h1b:['PRIMO','PRIMER','FIRST'],h1c:['MORSO.','BOCADO.','BITE.'],
+ body:['Fritti di strada e focacce dal forno.<br>Come a Napoli.','Fritos callejeros y focaccias del horno.<br>Como en Nápoles.','Street-food fritti and focaccia from the oven.<br>Just like Naples.'],
+ cta:['SCOPRI IL MENÙ','DESCUBRE LA CARTA','EXPLORE THE MENU'],ntitle:['IL BALLETTO DEGLI INGREDIENTI','EL BALLET DE LOS INGREDIENTES','THE INGREDIENT BALLET'],
+ k1:['ANTIPASTI · FOCACCIA PULCINELLA','ENTRANTES · FOCACCIA PULCINELLA','STARTERS · FOCACCIA PULCINELLA'],t1:['UN PO’ DI<br>TUTTO.','UN POCO DE<br>TODO.','A LITTLE BIT OF<br>EVERYTHING.'],p1:['Spicchi di pizza con rucola, pomodorini e stracciatella di burrata. 11,50 €','Trozos de pizza con rúcula, tomate cherry y stracciatella de burrata. 11,50 €','Pizza slices with rocket, cherry tomatoes and burrata stracciatella. €11.50'],
+ k2:['INSALATE · INSALATA PULCINELLA','ENSALADAS · INSALATA PULCINELLA','SALADS · INSALATA PULCINELLA'],t2:['FRESCA E<br>GENEROSA.','FRESCA Y<br>GENEROSA.','FRESH AND<br>GENEROUS.'],p2:['Formaggio di capra alla piastra, noci, uvetta, pomodorini arrostiti e miele e senape. 11,50 €','Queso de cabra a la plancha, nueces, pasas, tomate asado y miel-mostaza. 11,50 €','Grilled goat’s cheese, walnuts, raisins, roasted tomatoes and honey mustard. €11.50'],
+ k3:['PASTA · CARBONARA','PASTA · CARBONARA','PASTA · CARBONARA'],t3:['LA PASTA<br>COME SI DEVE.','LA PASTA<br>COMO DEBE SER.','PASTA DONE<br>PROPERLY.'],p3:['Rigatoni, guanciale, tuorlo d’uovo, pecorino e pepe nero. 13,50 €','Rigatoni, guanciale, yema de huevo, pecorino y pimienta negra. 13,50 €','Rigatoni, guanciale, egg yolk, pecorino and black pepper. €13.50'],
+ s3t:['IL CAPOLAVORO','LA OBRA MAESTRA','THE MASTERPIECE'],s3h:['LA TUA TAVOLA TI ASPETTA.','TU MESA TE ESPERA.','YOUR TABLE IS WAITING.'],res:['PRENOTA UN TAVOLO','RESERVA UNA MESA','RESERVE A TABLE'],
+ mh:['Il menù della cucina','La carta de la cocina','The kitchen menu'],mp:['Antipasti, fritti, insalate e pasta fatta in casa. Prezzi IVA inclusa.','Entrantes, fritos, ensaladas y pasta casera. Precios con IGIC incluido.','Starters, fritti, salads and homemade pasta. Prices include tax.'],
+ fh:['TI ASPETTIAMO A TAVOLA.','TE ESPERAMOS EN LA MESA.','WE’LL SAVE YOU A SEAT.'],fp:['VEDI LE PIZZE','VER LAS PIZZAS','SEE THE PIZZAS']
+};
+/* the three dishes of the story, with label dots as fractions of the cut-out image */
+const ACTS=[
+ {img:'story-focaccia-pulcinella',ar:835/1100,labels:[[t3('Rucola','Rúcula','Rocket'),.13,.47,'l'],[t3('Stracciatella di burrata','Stracciatella de burrata','Burrata stracciatella'),.47,.24,'r'],[t3('Pomodorini','Tomate cherry','Cherry tomatoes'),.62,.62,'r'],[t3('Pizza al forno','Masa de pizza','Wood-fired pizza'),.40,.90,'l']]},
+ {img:'story-insalata-pulcinella',ar:1008/869,labels:[[t3('Formaggio di capra','Queso de cabra','Goat’s cheese'),.32,.47,'l'],[t3('Miele e senape','Miel y mostaza','Honey mustard'),.46,.70,'l'],[t3('Pomodorini arrostiti','Tomate asado','Roasted tomatoes'),.66,.60,'r'],[t3('Lattuga e rucola','Lechuga y rúcula','Lettuce and rocket'),.88,.48,'r']]},
+ {img:'story-carbonara',ar:1036/959,labels:[[t3('Guanciale','Guanciale','Guanciale'),.38,.42,'l'],[t3('Pecorino','Pecorino','Pecorino'),.62,.36,'r'],[t3('Rigatoni','Rigatoni','Rigatoni'),.30,.68,'l'],[t3('Pepe nero','Pimienta negra','Black pepper'),.74,.84,'r']]}
+];
+function t3(it,es,en){return{it,es,en}}
+const LANGS=['it','es','en'];let lang;try{lang=localStorage.getItem('pulc-lang')}catch(e){}
+if(!LANGS.includes(lang)){const n=(navigator.language||'es').slice(0,2);lang=LANGS.includes(n)?n:'es'}
+const tx=k=>T[k][LANGS.indexOf(lang)],L=o=>o[lang]||o.es;
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phoneQ=matchMedia('(max-aspect-ratio:1/1),(max-width:560px)');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(s,a,b)=>clamp((s-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t,eo=t=>1-(1-t)**3,eio=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+
+/* ---------- dish images ---------- */
+const imgs=ACTS.map(a=>{const i=new Image();i.src=`img/d/${a.img}.webp`;i.alt='';$('dish').append(i);return i});
+/* ---------- labels ---------- */
+let LB=[];
+function buildLabels(){$('labels').querySelectorAll('span').forEach(s=>s.remove());$('lsvg').innerHTML='';
+ LB=ACTS.map((a,ai)=>a.labels.map(([t,fx,fy,side])=>{const sp=document.createElement('span');sp.textContent=L(t);$('labels').append(sp);
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',2.4);$('lsvg').append(p,c);return{sp,p,c,fx,fy,side,ai,len:0}}));}
+
+/* ---------- i18n ---------- */
+function applyLang(){document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tx(e.dataset.i));document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=tx(e.dataset.h));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));buildLabels();renderMenu();geomKey='';}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('pulc-lang',lang)}catch(e){}applyLang();render(true)});
+
+/* ---------- menu grid ---------- */
+let mcat='all';
+function renderMenu(){const cats=MENU.filter(c=>['entrantes','insalate','pasta'].includes(c.id));
+ $('cats').innerHTML=[`<button data-c="all" aria-pressed="${mcat==='all'}">${lang==='it'?'TUTTO':lang==='es'?'TODO':'ALL'}</button>`,...cats.map(c=>`<button data-c="${c.id}" aria-pressed="${mcat===c.id}">${esc(L(c.name).toUpperCase())}</button>`)].join('');
+ $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{mcat=b.dataset.c;renderMenu()});
+ $('grid').innerHTML=cats.filter(c=>mcat==='all'||c.id===mcat).flatMap(c=>c.items).map(d=>`<li>${d.cut?`<div class="ph"><img src="img/d/${d.cut}.webp" alt="${esc(d.n)}" loading="lazy"></div>`:`<div class="ph no">${esc(d.n)}</div>`}<div class="top"><h3>${esc(d.n)}</h3><span class="pr">${d.p} €</span></div><p>${esc(L(d.d))}</p></li>`).join('');}
+
+/* ---------- geometry ---------- */
+let W,H,U,FX,FY,phone,geomKey='';
+function units(){W=document.documentElement.clientWidth;H=innerHeight;phone=phoneQ.matches;U=Math.min(W/1440,H/900);
+ const nu=Math.min(W/1440,U*1.1,1.15),m=Math.min(W/390,H/780,1.6);const r=document.documentElement.style;r.setProperty('--u',U+'px');r.setProperty('--nu',nu+'px');r.setProperty('--m',m+'px');
+ FX=phone?0:(W-1440*U)/2;FY=phone?0:(H-900*U)/2;geomKey=''}
+addEventListener('resize',()=>{units();render(true)});
+/* where the dish sits for a scroll position: [cx, cy, height] in px */
+function place(s){
+ const hero=phone?[W*.55,H*.72,Math.min(W*.78,H*.36)]:[FX+1020*U,FY+470*U,700*U];
+ const mid=phone?[W*.5,H*.60,Math.min(W*.82,H*.44)]:[FX+790*U,FY+510*U,500*U];
+ const fin=phone?[W*.5,H*.56,Math.min(W*.78,H*.40)]:[FX+720*U,FY+470*U,470*U];
+ const k1=eio(seg(s,.25,1.25)),k2=eio(seg(s,4.3,4.75));
+ return [0,1,2].map(j=>lerp(lerp(hero[j],mid[j],k1),fin[j],k2));
+}
+/* act windows: each dish leaves completely before the next one comes in */
+const ACT=[{in:[-1,-1],out:[1.95,2.2]},{in:[2.2,2.48],out:[3.15,3.4]},{in:[3.4,3.68],out:[99,99]}];
+const LBW=[[1.30,1.85],[2.50,3.05],[3.70,4.25]];
+function render(force){
+ const s=cur;const [cx,cy,hh]=place(s);
+ /* page scroll between hero and sand */
+ const k=clamp((s-.25)/1);$('pHero').style.transform=`translate3d(0,${-k*100}%,0)`;const sb=`translate3d(0,${(1-k)*100}%,0)`;$('pSandbg').style.transform=sb;$('pSand').style.transform=sb;
+ const rects=[];
+ imgs.forEach((im,i)=>{const a=ACTS[i],A=ACT[i];let h=hh,w=h*a.ar;if(w>hh*1.25){w=hh*1.25;h=w/a.ar}
+  const tin=A.in[0]<0?1:eo(seg(s,A.in[0],A.in[1])),tout=seg(s,A.out[0],A.out[1]);
+  const vis=tin*(1-tout);let rot=(1-tin)*-140+tout*tout*150,sc=(.55+.45*tin)*(1-.45*tout),dy=(1-tin)*-H*.55+tout*tout*-H*.6;
+  im.style.width=w+'px';im.style.height=h+'px';im.style.opacity=vis>0.001?Math.min(1,vis*1.6):0;
+  im.style.transform=`translate(${cx-w/2}px,${cy-h/2+dy}px) rotate(${rot}deg) scale(${sc})`;rects.push({x:cx-w/2,y:cy-h/2,w,h})});
+ /* headings */
+ const show=(el,a,b,c,d,dy)=>{const t=seg(s,a,b)*(1-seg(s,c,d));el.style.opacity=t;el.style.transform=`translateY(${(1-eo(seg(s,a,b)))*24+eo(seg(s,c,d))*-dy}px)`};
+ show($('h2a'),1.15,1.4,1.85,2.05,phone?130:260);show($('h2b'),2.3,2.55,3.05,3.25,phone?130:260);show($('h2c'),3.5,3.75,4.2,4.4,phone?130:260);
+ const s3=eo(seg(s,4.45,4.85));$('s3').style.opacity=s3;$('s3').style.transform=`translateY(${(1-s3)*24}px)`;
+ const rs=eo(seg(s,4.8,5.15));const R=$('reserve');R.style.opacity=rs;R.style.transform=(phone?'translateX(-50%) ':'')+`translateY(${(1-rs)*26}px)`;R.style.pointerEvents=rs>.5?'auto':'none';
+ /* pager */
+ const pi=s<.75?0:s<4.4?1:2;[...$('pager').children].forEach((d,j)=>d.classList.toggle('on',j===pi));$('pager').style.color=s<.75?'var(--hero-text)':'var(--ink)';
+ /* labels */
+ const fs=phone?Math.max(11,Math.min(14,W/30)):Math.max(13,24*U);
+ LB.forEach((g,ai)=>{const r=rects[ai],[a0,b0]=LBW[ai];const on=s>a0-.05&&s<b0+.25;
+  g.forEach((l,j)=>{if(!on){l.sp.style.opacity=0;l.p.style.opacity=0;l.c.style.opacity=0;return}
+   const dx=r.x+l.fx*r.w,dy=r.y+l.fy*r.h;l.sp.style.fontSize=fs+'px';const tw=l.sp.offsetWidth;let x,y=dy-fs*2.2,ux0,ux1;
+   if(phone){x=l.side==='r'?W-10-tw:10;y=dy-6-fs-4}
+   else x=l.side==='r'?Math.min(W-90-tw,r.x+r.w+40*U):Math.max(20,r.x-40*U-tw);
+   if(!phone&&l.side==='l'&&x+tw>dx-30){x=Math.max(20,dx-60-tw)}
+   const uy=y+fs+6;ux0=l.side==='r'?x+tw:x;ux1=l.side==='r'?x:x+tw;
+   l.sp.style.left=x+'px';l.sp.style.top=y+'px';
+   const d=`M${ux0},${uy} L${ux1},${uy} L${dx},${dy}`;l.p.setAttribute('d',d);
+   const len=Math.abs(ux1-ux0)+Math.hypot(dx-ux1,dy-uy);l.p.style.strokeDasharray=len;
+   const st=a0+j*.04,tl=eo(seg(s,st,st+.18)),tt=eo(seg(s,st+.10,st+.28)),fo=1-seg(s,b0,b0+.2);
+   l.p.style.strokeDashoffset=len*(1-tl);l.p.style.opacity=fo;l.c.setAttribute('cx',dx);l.c.setAttribute('cy',dy);l.c.style.opacity=tl>=.999?fo:0;
+   l.sp.style.opacity=tt*fo;l.sp.style.transform=`translateY(${(1-tt)*8}px)`})});
+}
+/* ---------- smooth scroll value ---------- */
+let target=0,cur=0,last=performance.now();
+const readS=()=>{target=Math.max(0,scrollY/innerHeight)};
+addEventListener('scroll',readS,{passive:true});
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(reduce)cur=target;else{cur+=(target-cur)*(1-Math.exp(-dt/.11));if(Math.abs(target-cur)<.0004)cur=target}
+ render();requestAnimationFrame(loop)})(last);
+
+/* ---------- entrance ---------- */
+function enter(){document.body.classList.remove('pre');if(reduce)return;const E='cubic-bezier(.22,.8,.24,1)';
+ const A=(sel,d,dur,fr)=>document.querySelectorAll(sel).forEach(e=>e.animate(fr,{delay:d,duration:dur,easing:E,fill:'backwards'}));
+ const up=y=>[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}];
+ A('.hero-nav .logo',0,900,up(12));A('.hero-nav .links',80,900,up(12));A('.hero-nav .npill',140,900,up(12));A('.hero-nav .lang',180,900,up(12));A('.rail',200,900,[{opacity:0},{opacity:1}]);
+ A('.over',220,900,up(18));A('.l1',300,1000,[{transform:'translateY(105%)'},{transform:'none'}]);A('.l2',390,1000,[{transform:'translateY(105%)'},{transform:'none'}]);A('.l3',480,1000,[{transform:'translateY(105%)'},{transform:'none'}]);
+ A('.body',600,900,up(18));A('.cta',700,900,up(18));A('.marks,#pager',820,900,[{opacity:0},{opacity:1}]);
+ $('dish').animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{delay:350,duration:1100,easing:E,fill:'backwards'})}
+units();applyLang();readS();cur=target;render();
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{enter();geomKey=''});
+}
+</script>
+</body>
+</html>

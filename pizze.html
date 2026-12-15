@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le pizze · Il Segreto di Pulcinella</title>
+<meta name="description" content="Todas las pizzas napolitanas de Il Segreto di Pulcinella, Las Palmas de Gran Canaria: rojas, blancas y especiales, una a una sobre la tabla.">
+<link rel="icon" href="img/logo-tondo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6EFE2;--ink:#1E1A1C;--tomato:#A8231D;--basil:#1F4A2C;--wood:#8C5A36;--night:#1E1A1C}
+html{font-size:min(1vw,1.778vh);scroll-snap-type:y mandatory;scroll-behavior:smooth;overscroll-behavior-y:none}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:clip}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.nav{position:fixed;inset:0 0 auto 0;height:5.4rem;z-index:40;background:var(--cream);border-bottom:1px solid rgba(30,26,28,.25);display:flex;align-items:center;gap:3rem;padding:0 4.6rem}
+.logo{display:flex;align-items:center;gap:1rem;font-weight:800;font-size:1.5rem;letter-spacing:.02em;white-space:nowrap}
+.logo img{width:3.6rem;height:3.6rem;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:2.4rem;font-size:1.12rem;font-weight:500}
+.links a{position:relative;padding:.3rem 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.links a:hover::after,.links a.cur::after{transform:scaleX(1)}
+.right{margin-left:auto;display:flex;align-items:center;gap:1.4rem;font-size:1.05rem;font-weight:500}
+.lang button{opacity:.55;font-weight:700;font-size:.95rem;padding:.3rem .4rem}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:.3rem}
+.pill{display:inline-flex;align-items:center;gap:.7rem;height:3.4rem;padding:0 1.8rem;border-radius:99px;font-weight:700;font-size:1.05rem;letter-spacing:.02em;border:2px solid currentColor;transition:transform .3s,box-shadow .3s,background .3s,color .3s;pointer-events:auto;white-space:nowrap}
+.pill:hover{transform:translateY(-.15rem);box-shadow:0 .6rem 1.4rem -.6rem rgba(0,0,0,.4)}
+.pill.solid{border-color:transparent}
+.pill svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2}
+.nav .pill{height:2.9rem;background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* board + pizza layer (above everything, nav included) */
+#plate{position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform}
+#plate .bd{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2.4rem 2.6rem rgba(0,0,0,.35)) drop-shadow(0 .5rem .6rem rgba(0,0,0,.25))}
+#plate .pz{position:absolute;will-change:transform,opacity;filter:drop-shadow(0 .8rem 1rem rgba(0,0,0,.35))}
+
+section{position:relative;height:100vh;height:100svh;scroll-snap-align:start;overflow:hidden;background:var(--bg);color:var(--fg)}
+.txt{position:absolute;left:4.6rem;top:50%;transform:translateY(-44%);width:34rem;z-index:2}
+.txt>*{opacity:0;transform:translateY(2.4rem);transition:opacity .9s cubic-bezier(.22,.8,.24,1),transform .9s cubic-bezier(.22,.8,.24,1)}
+section.on .txt>*{opacity:1;transform:none}
+.txt>*:nth-child(2){transition-delay:.07s}.txt>*:nth-child(3){transition-delay:.14s}.txt>*:nth-child(4){transition-delay:.21s}.txt>*:nth-child(5){transition-delay:.28s}.txt>*:nth-child(6){transition-delay:.35s}
+.eb{font-family:'Instrument Serif',serif;font-style:italic;font-size:2.2rem;line-height:1}
+.lb{font-size:.95rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;margin:1.2rem 0 1.6rem}
+h1{font-size:8.6rem}h2{font-size:6.2rem;overflow-wrap:anywhere}
+.ds{font-size:1.14rem;line-height:1.6;opacity:.82;max-width:25rem}
+.pr{font-family:'Instrument Serif',serif;font-style:italic;font-size:3rem;line-height:1;margin-top:1.6rem}
+.bt{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.award{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;background:#E9B949;color:#1E1A1C;border-radius:99px;padding:.6rem 1.2rem;font-weight:700;font-size:.95rem;letter-spacing:.06em}
+.ring{position:absolute;border-radius:50%;border:1.5px solid var(--fg);opacity:.35;pointer-events:none}
+.steps{position:absolute;left:4.6rem;bottom:3.2rem;display:flex;gap:2.4rem;font-size:.95rem;font-weight:500;z-index:2}
+.steps b{font-weight:800;margin-right:.4rem}
+.num{position:absolute;right:4.6rem;bottom:3rem;font-family:'Instrument Serif',serif;font-size:9rem;line-height:.8;opacity:.14;z-index:1}
+.final .col{position:absolute;left:66%;top:50%;transform:translateY(-50%);width:24rem;z-index:2}
+.final .col>*{margin-bottom:1rem}
+.final .u{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.5rem;text-decoration:underline;text-underline-offset:.35rem}
+.final .big{font-family:'Instrument Serif',serif;font-style:italic;font-size:2.7rem;line-height:1}
+.dots{position:fixed;right:2.2rem;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:.55rem}
+.dots button{width:.85rem;height:.85rem;border-radius:50%;border:1.5px solid var(--dc,#1E1A1C);transition:background .3s,border-color .3s}
+.dots button.on{background:var(--dc,#1E1A1C)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-aspect-ratio:1/1){
+  html{font-size:min(2.3vw,1.15vh)}
+  .nav{padding:0 2rem;gap:1rem}.links,.nav .pill span{display:none}.logo span{display:none}
+  .txt{top:8.4rem;transform:none;left:3rem;right:3rem;width:auto}
+  h1{font-size:6.4rem}h2{font-size:5.4rem;margin:.8rem 0 .8rem}
+  .ds,.steps,.final .col .ds,.final .col .big{display:none}
+  .pr{font-size:2.6rem;margin-top:.6rem}.bt{margin-top:1rem}
+  .final .col{left:3rem;top:auto;bottom:3rem;transform:none}
+  .num{display:none}.dots{right:.9rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.txt>*{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="index.html"><img src="img/logo-tondo.webp" alt=""><span>IL SEGRETO DI PULCINELLA</span></a>
+  <nav class="links"><a href="index.html" data-i="n1"></a><a href="cucina.html" data-i="n2"></a><a href="pizze.html" class="cur" data-i="n3"></a><a href="menu.html#/menu" data-i="n4"></a><a href="menu.html#/contatti" data-i="n5"></a></nav>
+  <div class="right">
+    <div class="lang"><button data-l="es">ES</button><button data-l="it">IT</button><button data-l="en">EN</button></div>
+    <a class="pill" href="tel:+34928318589"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i="book"></span></a>
+  </div>
+</header>
+<div id="plate" aria-hidden="true"><img class="bd" src="img/tagliere.webp" alt=""></div>
+<div class="dots" id="dots"></div>
+<main id="secs"></main>
+<script>
+{
+const PIZZE=[{"n": "Regina Margherita", "p": "10,00", "d": {"it": "Pomodoro, fior di latte, basilico, parmigiano e olio EVO.", "es": "Tomate, fior di latte, albahaca, parmesano y aceite EVO.", "en": "Tomato, fior di latte, basil, Parmesan and olive oil."}, "slug": "regina-margherita", "cat": "rosse", "win": null, "wide": false}, {"n": "Diavola", "p": "12,50", "d": {"it": "Pomodoro, mozzarella, spianata piccante, parmigiano, basilico e olio EVO.", "es": "Tomate, mozzarella, spianata picante, parmesano, albahaca y aceite EVO.", "en": "Tomato, mozzarella, spicy spianata salami, Parmesan, basil and olive oil."}, "slug": "diavola", "cat": "rosse", "win": null, "wide": false}, {"n": "Capricciosa", "p": "13,50", "d": {"it": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, olive nere, basilico e parmigiano.", "es": "Tomate, mozzarella, jamón cocido, champiñones, alcachofa, aceitunas negras, albahaca y parmesano.", "en": "Tomato, mozzarella, cooked ham, mushrooms, artichoke, black olives, basil and Parmesan."}, "slug": "capricciosa", "cat": "rosse", "win": null, "wide": false}, {"n": "Napoli", "p": "12,90", "d": {"it": "Pomodoro, mozzarella, olive nere, alici, basilico, origano e olio EVO.", "es": "Tomate, mozzarella, aceitunas negras, anchoa, albahaca, orégano y aceite EVO.", "en": "Tomato, mozzarella, black olives, anchovies, basil, oregano and olive oil."}, "slug": "napoli", "cat": "rosse", "win": null, "wide": false}, {"n": "Provola e pepe", "p": "11,90", "d": {"it": "Pomodoro, provola affumicata, pepe nero, parmigiano, basilico e olio EVO.", "es": "Tomate, provola ahumada, pimienta negra, parmesano, albahaca y aceite EVO.", "en": "Tomato, smoked provola, black pepper, Parmesan, basil and olive oil."}, "slug": "provola-e-pepe", "cat": "rosse", "win": null, "wide": false}, {"n": "Calzone Pulcinella al forno", "p": "12,90", "d": {"it": "Calzone al forno con ricotta, salame Napoli dolce, pepe nero, parmigiano, provola affumicata e basilico.", "es": "Calzone al horno relleno de requesón, salami dulce Napoli, pimienta negra, parmesano, provola ahumada y albahaca.", "en": "Baked calzone with ricotta, mild Napoli salami, black pepper, Parmesan, smoked provola and basil."}, "slug": "calzone-pulcinella-al-forno", "cat": "rosse", "win": null, "wide": true}, {"n": "Calzone napoletano fritto", "p": "13,50", "d": {"it": "Calzone fritto con ricotta, salame Napoli dolce, provola affumicata, pomodoro, parmigiano, pepe nero e basilico.", "es": "Calzone frito relleno de requesón, salami Napoli dulce, provola ahumada, tomate, parmesano, pimienta negra y albahaca.", "en": "Fried calzone with ricotta, mild Napoli salami, smoked provola, tomato, Parmesan, black pepper and basil."}, "slug": "calzone-napoletano-fritto", "cat": "rosse", "win": null, "wide": true}, {"n": "Partenopea", "p": "16,90", "d": {"it": "Salsiccia e friarielli: friarielli napoletani, salsiccia, provola affumicata, crema di grana, taralli sugna e pepe e pepe nero.", "es": "Salsiccia e friarielli: grelos napolitanos, salchicha napolitana, provola ahumada, crema de grana, rosquitos de manteca y pimienta negra.", "en": "Sausage and friarielli: Neapolitan greens, Neapolitan sausage, smoked provola, grana cream, lard taralli and black pepper."}, "slug": "partenopea", "cat": "bianche", "win": 1, "wide": false}, {"n": "Parma", "p": "16,50", "d": {"it": "Mozzarella, pomodorini, rucola, prosciutto di Parma, scaglie di grana e olio EVO.", "es": "Mozzarella, tomate cherry, rúcula, jamón de Parma, láminas de grana y aceite EVO.", "en": "Mozzarella, cherry tomatoes, rocket, Parma ham, grana shavings and olive oil."}, "slug": "parma", "cat": "bianche", "win": null, "wide": false}, {"n": "Quattro formaggi", "p": "13,90", "d": {"it": "Mozzarella, provola affumicata, gorgonzola, parmigiano, basilico e olio EVO.", "es": "Mozzarella, provola ahumada, gorgonzola, parmesano, albahaca y aceite EVO.", "en": "Mozzarella, smoked provola, gorgonzola, Parmesan, basil and olive oil."}, "slug": "quattro-formaggi", "cat": "bianche", "win": null, "wide": false}, {"n": "Vegetariana", "p": "14,90", "d": {"it": "Mozzarella, funghi, melanzane fritte, pomodorini, olive nere, zucchine fritte, basilico e olio EVO.", "es": "Mozzarella, champiñones, berenjena frita, tomate cherry, aceitunas negras, calabacín frito, albahaca y aceite EVO.", "en": "Mozzarella, mushrooms, fried aubergine, cherry tomatoes, black olives, fried courgette, basil and olive oil."}, "slug": "vegetariana", "cat": "bianche", "win": null, "wide": false}, {"n": "Amalfitana", "p": "14,90", "d": {"it": "Mozzarella, pomodorini, alici, stracciatella di burrata al limone e olio EVO.", "es": "Mozzarella, tomate cherry, anchoa, stracciatella de burrata al limón y aceite EVO.", "en": "Mozzarella, cherry tomatoes, anchovies, lemon-scented burrata stracciatella and olive oil."}, "slug": "amalfitana", "cat": "bianche", "win": null, "wide": false}, {"n": "Tonno e cipolla", "p": "12,90", "d": {"it": "Mozzarella, tonno, cipolla rossa, basilico e olio EVO.", "es": "Mozzarella, atún, cebolla morada, albahaca y aceite EVO.", "en": "Mozzarella, tuna, red onion, basil and olive oil."}, "slug": "tonno-e-cipolla", "cat": "bianche", "win": null, "wide": false}, {"n": "Würstel e patatine", "p": "12,50", "d": {"it": "Mozzarella, würstel e patatine fritte.", "es": "Mozzarella, salchicha (würstel) y patatas fritas.", "en": "Mozzarella, frankfurters and fries."}, "slug": "wurstel-e-patatine", "cat": "bianche", "win": null, "wide": false}, {"n": "La Mortazza", "p": "16,50", "d": {"it": "Base al pesto di pistacchio, mozzarella, mortadella e stracciatella di burrata.", "es": "Base de pesto de pistacho, mozzarella, mortadela italiana y stracciatella de burrata.", "en": "Pistachio pesto base, mozzarella, mortadella and burrata stracciatella."}, "slug": "la-mortazza", "cat": "special", "win": null, "wide": false}, {"n": "Pizza alla Carbonara", "p": "14,90", "d": {"it": "Mozzarella, guanciale, uovo pastorizzato, pecorino e pepe nero.", "es": "Mozzarella, tiras de guanciale, huevo pasteurizado, pecorino y pimienta negra.", "en": "Mozzarella, guanciale, pasteurised egg, pecorino and black pepper."}, "slug": "pizza-alla-carbonara", "cat": "special", "win": null, "wide": false}, {"n": "Tartufami", "p": "15,50", "d": {"it": "Crema di tartufo fatta in casa, funghi, salsiccia, parmigiano, basilico e olio EVO.", "es": "Crema de trufa casera, champiñones, salchicha italiana, parmesano, albahaca y aceite EVO.", "en": "Homemade truffle cream, mushrooms, Italian sausage, Parmesan, basil and olive oil."}, "slug": "tartufami", "cat": "special", "win": null, "wide": false}, {"n": "Millennium", "p": "18,00", "d": {"it": "Pizza a quattro punte ripiene: prosciutto cotto, salame piccante, ricotta, funghi, rucola, pomodorini, mozzarella di bufala e parmigiano.", "es": "Pizza de 4 ángulos rellenos: jamón cocido, salami picante, requesón, champiñones, rúcula, tomate cherry, mozzarella de búfala y parmesano.", "en": "Four-cornered stuffed pizza: cooked ham, spicy salami, ricotta, mushrooms, rocket, cherry tomatoes, buffalo mozzarella and Parmesan."}, "slug": "millennium", "cat": "special", "win": null, "wide": false}, {"n": "Pizza bolognese", "p": "14,50", "d": {"it": "Base di ragù alla bolognese, fior di latte, basilico, gocce di ricotta e parmigiano.", "es": "Base de ragú a la boloñesa, fior di latte, albahaca, gotas de requesón y parmesano.", "en": "Bolognese ragù base, fior di latte, basil, dollops of ricotta and Parmesan."}, "slug": "pizza-bolognese", "cat": "special", "win": null, "wide": false}];
+const T={
+ n1:['Home','Inicio','Home'],n2:['Cucina','Cocina','Kitchen'],n3:['Pizze','Pizzas','Pizzas'],n4:['Menù','Carta','Menu'],n5:['Contatti','Contacto','Contact'],book:['Prenota','Reservar','Book'],
+ heb:['Sulla tavola, una alla volta.','En la mesa, una a una.','On the board, one at a time.'],
+ h1:['LA PIZZA<br>CHE HA VINTO<br>L’EUROPA.','LA PIZZA<br>QUE GANÓ<br>EUROPA.','THE PIZZA<br>THAT WON<br>EUROPE.'],
+ hds:['Partenopea: friarielli, salsiccia, provola affumicata e taralli. 1° premio al Campionato Europeo di Pizza Canarie 2025.','Partenopea: friarielli, salchicha, provola ahumada y taralli. 1.er premio en el Campeonato Europeo de Pizza Canarias 2025.','Partenopea: friarielli, sausage, smoked provola and taralli. 1st prize at the European Pizza Championship Canaries 2025.'],
+ hgo:['Scorri le pizze','Ver las pizzas','See the pizzas'],
+ award:['1° PREMIO · CANARIE 2025','1.er PREMIO · CANARIAS 2025','1st PRIZE · CANARIES 2025'],
+ rosse:['Pizza rossa','Pizza roja','Red pizza'],bianche:['Pizza bianca','Pizza blanca','White pizza'],special:['Pizza speciale','Pizza especial','Special pizza'],
+ s1:['Rosse','Rojas','Red'],s2:['Bianche','Blancas','White'],s3:['Speciali','Especiales','Special'],s4:['Calzoni','Calzones','Calzoni'],
+ fe:['Fatta per condividere.','Hecha para compartir.','Made to share.'],fh:['TI ASPETTA<br>IL FORNO.','TE ESPERA<br>EL HORNO.','THE OVEN<br>IS WAITING.'],
+ fb:['Prenota un tavolo','Reserva mesa','Book a table'],fu:['Tutto il menù','Toda la carta','The full menu'],fbig:['Anche da asporto.','También para llevar.','Takeaway too.'],
+ fds:['Chiamaci al +34 928 318 589 o ordina su Glovo e Just Eat. Calle José Franchy Roca 34, Las Palmas.','Llámanos al +34 928 318 589 o pide en Glovo y Just Eat. Calle José Franchy Roca 34, Las Palmas.','Call +34 928 318 589 or order on Glovo and Just Eat. Calle José Franchy Roca 34, Las Palmas.'],
+ fm:['Vedi il menù','Ver la carta','See the menu'],
+ ord:['Prenota','Reservar','Book']
+};
+const LANGS=['it','es','en'];
+let lang;try{lang=localStorage.getItem('pulc-lang')}catch(e){}
+if(!LANGS.includes(lang)){const n=(navigator.language||'es').slice(0,2);lang=LANGS.includes(n)?n:'es'}
+const tx=k=>T[k][LANGS.indexOf(lang)];const L=o=>o[lang]||o.es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PH='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+const COL=[['#F6EFE2','#1E1A1C','#A8231D','#F6EFE2'],['#A8231D','#F6EFE2','#F6EFE2','#A8231D'],['#F6EFE2','#1E1A1C','#1F4A2C','#F6EFE2'],['#1F4A2C','#F6EFE2','#F6EFE2','#1F4A2C'],['#F6EFE2','#1E1A1C','#8C5A36','#F6EFE2'],['#1E1A1C','#F6EFE2','#E9B949','#1E1A1C']];
+const HERO=PIZZE.find(p=>p.win);
+const LIST=PIZZE.filter(p=>!p.win);
+/* scenes: hero, each pizza, final */
+const SC=[{k:'hero',p:HERO},...LIST.map(p=>({k:'pz',p})),{k:'final',p:HERO}];
+const secs=document.getElementById('secs'),dots=document.getElementById('dots'),plate=document.getElementById('plate');
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tx(e.dataset.i));
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  const N=LIST.length;
+  secs.innerHTML=SC.map((s,i)=>{
+    if(s.k==='hero')return `<section class="on" style="--bg:#F6EFE2;--fg:#1E1A1C" data-dark="0"><div class="ring" id="ring"></div><div class="txt"><p class="eb">${tx('heb')}</p><h1>${tx('h1')}</h1><p class="ds">${esc(L(s.p.d))}</p><p class="award">🏆 ${tx('award')}</p><div class="bt"><a class="pill solid" style="background:#A8231D;color:#F6EFE2" href="#s1">${tx('hgo')}</a></div></div>
+      <div class="steps"><span><b>01</b>${tx('s1')}</span><span><b>02</b>${tx('s2')}</span><span><b>03</b>${tx('s3')}</span><span><b>04</b>${tx('s4')}</span></div></section>`;
+    if(s.k==='final')return `<section class="final" style="--bg:#F6EFE2;--fg:#1E1A1C" data-dark="0"><div class="txt"><p class="eb" style="text-decoration:underline;text-underline-offset:.35rem">${tx('fe')}</p><h2>${tx('fh')}</h2><div class="bt"><a class="pill solid" style="background:#A8231D;color:#F6EFE2" href="tel:+34928318589">${PH} ${tx('fb')}</a></div></div>
+      <div class="col"><p class="u">${tx('fu')}</p><p class="big">${tx('fbig')}</p><p class="ds">${tx('fds')}</p><a class="pill" href="menu.html#/menu">${tx('fm')}</a></div></section>`;
+    const c=COL[(i-1)%COL.length],p=s.p;
+    return `<section id="s${i}" style="--bg:${c[0]};--fg:${c[1]}" data-dark="${c[0]==='#F6EFE2'?0:1}"><div class="txt"><p class="lb">${tx(p.cat)} · ${String(i).padStart(2,'0')}/${N}</p><h2>${esc(p.n)}</h2><p class="ds">${esc(L(p.d))}</p><p class="pr">${p.p} €</p><div class="bt"><a class="pill solid" style="background:${c[2]};color:${c[3]}" href="tel:+34928318589">${PH} ${tx('ord')}</a></div></div><p class="num">${String(i).padStart(2,'0')}</p></section>`;
+  }).join('');
+  dots.innerHTML=SC.map((s,i)=>`<button aria-label="${esc(s.k==='pz'?s.p.n:s.k)}"></button>`).join('');
+  [...dots.children].forEach((b,i)=>b.onclick=()=>secs.children[i].scrollIntoView({behavior:'smooth'}));
+  observe();layout();setActive(active,true);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('pulc-lang',lang)}catch(e){}render()});
+
+/* ---- board geometry ---- */
+const BW=1178,BH=1163,BC=[0.468,0.556],BD=0.80; // round part centre and pizza diameter (fractions of board width)
+const portrait=()=>innerWidth/innerHeight<1;
+const PLACE={hero:[.64,.56,.80],pz:[.60,.57,.74],final:[.45,.58,.66]};
+const PLACEP={hero:[.5,.70,.58],pz:[.5,.72,.56],final:[.5,.60,.52]};
+let cur={x:0,y:0,h:0},goal={x:0,y:0,h:0};
+function target(i){const k=SC[i].k;const a=(portrait()?PLACEP:PLACE)[k];const h=Math.min(a[2]*innerHeight,portrait()?innerWidth*0.98:innerWidth*0.55);return{x:a[0]*innerWidth,y:a[1]*innerHeight,h}}
+function apply(){const w=cur.h*BW/BH;plate.style.width=w+'px';plate.style.height=cur.h+'px';plate.style.transform=`translate(${cur.x-w*BC[0]}px,${cur.y-cur.h*BC[1]}px)`;
+  const r=document.getElementById('ring');if(r&&SC[active].k==='hero'){const d=w*1.25;r.style.cssText=`width:${d}px;height:${d}px;left:${cur.x-d/2}px;top:${cur.y-d/2}px`}}
+function layout(){goal=target(active);if(!cur.h)cur={...goal};apply()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function tick(){const e=reduce?1:.22;cur.x+=(goal.x-cur.x)*e;cur.y+=(goal.y-cur.y)*e;cur.h+=(goal.h-cur.h)*e;apply();requestAnimationFrame(tick)})();
+addEventListener('resize',layout);
+
+/* ---- pizza swap: the old pizza leaves the board completely before the new one lands ---- */
+let shown=null,active=0,io;
+function pizzaEl(p){const im=new Image();im.className='pz';im.alt='';im.src=`img/pz/${p.slug}.webp`;const w=BW*BD;const sq=p.wide?0.62:1;
+  im.style.cssText=`width:${BD*100}%;left:${(BC[0]-BD/2)*100}%;top:${(BC[1]*BH/BW-BD*sq/2)*BW/BH*100}%;height:auto`;return im}
+function setActive(i,instant){
+  active=i;goal=target(i);
+  secs.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',j===i));
+  [...dots.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  dots.style.setProperty('--dc',secs.children[i]&&secs.children[i].dataset.dark==='1'?'#F6EFE2':'#1E1A1C');
+  const p=SC[i].p;if(shown&&shown.dataset.slug===p.slug&&!instant)return;
+  const old=shown;const nw=pizzaEl(p);nw.dataset.slug=p.slug;plate.append(nw);shown=nw;
+  if(old){if(reduce||instant)old.remove();else old.animate([{transform:'none',opacity:1},{transform:'translate(70%,-55%) rotate(50deg) scale(.9)',opacity:0}],{duration:420,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}).onfinish=()=>old.remove()}
+  if(!reduce&&!instant){nw.animate([{transform:'translateY(-150vh) rotate(-70deg) scale(1.08)',opacity:1},{transform:'translateY(2%) rotate(4deg) scale(1)',offset:.78},{transform:'none'}],{duration:900,delay:old?380:0,easing:'cubic-bezier(.3,.6,.35,1)',fill:'backwards'})}
+}
+function observe(){if(io)io.disconnect();io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=[...secs.children].indexOf(e.target);if(i!==active)setActive(i)}})},{threshold:.55});[...secs.children].forEach(s=>io.observe(s))}
+history.scrollRestoration='manual';scrollTo(0,0);
+/* preload */
+PIZZE.forEach(p=>{const i=new Image();i.src=`img/pz/${p.slug}.webp`});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Segreto di Pulcinella | Pizzeria Trattoria Napoletana · Las Palmas</title>
+<meta name="description" content="Il Segreto di Pulcinella: pizzería y trattoria napolitana en Las Palmas de Gran Canaria. Pizza Partenopea, 1.er premio Campeonato Europeo de Pizza Canarias 2025. Calle José Franchy Roca 34.">
+<link rel="icon" href="img/logo-tondo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Figtree:wght@300..900&display=block" rel="stylesheet">
+<style>
+:root{--ink:#2A2320;--muted:#7C6A5C;--accent:#E8833A;--screen:#EFDFCC;--glass:rgba(255,249,241,.52);--glass-b:rgba(255,255,255,.75)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#7a1a15;font-family:'Figtree',system-ui,sans-serif;color:var(--ink)}
+body.m{overflow-y:auto;overflow-x:hidden;background:var(--screen)}
+html:has(body.m){overflow-y:auto}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* the trattoria wall around the screen (desktop) */
+#scene{position:fixed;inset:0;overflow:hidden;
+ background:
+  radial-gradient(ellipse 60% 55% at 50% 42%,rgba(255,190,120,.28),transparent 70%),
+  radial-gradient(circle at 50% 50%,transparent 0 46%,rgba(255,236,210,.10) 47% 49%,transparent 50%) 0 0/120px 120px,
+  linear-gradient(45deg,transparent 48.5%,rgba(255,236,210,.06) 49.5% 50.5%,transparent 51.5%) 0 0/60px 60px,
+  linear-gradient(-45deg,transparent 48.5%,rgba(255,236,210,.06) 49.5% 50.5%,transparent 51.5%) 0 0/60px 60px,
+  linear-gradient(180deg,#8f2219,#6d1611 70%,#4e0f0c)}
+#scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#5a3a22,#3d2614);box-shadow:inset 0 6px 0 #6e4a2c,0 -10px 40px rgba(0,0,0,.35)}
+body.m #scene{display:none}
+#frame{position:absolute;left:0;top:0;transform-origin:0 0;width:1543px;height:889px;border-radius:26px;box-shadow:0 0 0 14px #4a2c18,0 0 0 16px #2c1a0e,0 60px 120px rgba(20,5,0,.55);z-index:1}
+#screen{position:absolute;inset:0;overflow:hidden;background:var(--screen);border-radius:26px}
+#mwrap{display:none;width:100%;overflow:hidden;position:relative}
+body.m #mwrap{display:block}
+#mframe{position:absolute;left:50%;top:0;width:390px;height:1075px;background:var(--screen);transform-origin:0 0;overflow:visible}
+#ui{position:absolute;inset:0}
+.glass{background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);box-shadow:0 18px 50px rgba(120,70,30,.10),0 2px 6px rgba(120,70,30,.05)}
+.ab{position:absolute}
+.rb{width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:var(--glass);border:1px solid var(--glass-b);box-shadow:0 6px 18px rgba(120,70,30,.08);font-weight:700;font-size:14px;letter-spacing:.02em}
+.rb svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+#logo{left:40px;top:26px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;letter-spacing:.06em}
+body:not(.m) #logo{position:fixed;left:36px;top:26px;color:#fbefe0;z-index:3}
+#logo img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 4px 12px rgba(120,70,30,.15)}
+#eyebrow{left:122px;top:215px;font-weight:600;font-size:18px;letter-spacing:-.01em}
+#actions{left:122px;top:245px;display:flex;align-items:center;font-weight:500;font-size:19px}
+#actions a{display:flex;align-items:center;gap:13px}
+#actions .pl{width:23px;height:23px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+#actions .pl svg{width:9px;height:9px;fill:#fff}
+#actions .dv{width:1.5px;height:30px;background:rgba(42,35,32,.28);margin:0 26px}
+#actions .bag{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.9}
+#scroll{left:21px;top:370px;width:12px;height:110px}
+#scroll::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1.5px;background:rgba(42,35,32,.22)}
+#scroll i{position:absolute;left:0;width:10px;height:10px;border-radius:50%;background:#C9B8A6;transition:background .4s}
+#scroll i.on{background:var(--accent)}
+/* title */
+.tl{position:absolute;white-space:nowrap;line-height:1;pointer-events:none}
+.tl span{display:inline-block;transition:opacity .07s linear}
+.tl span.off{opacity:0}
+#tLight{z-index:3;font-family:'Instrument Serif',serif;font-style:italic;font-size:157px;letter-spacing:-.01em}
+#tHeavy{z-index:2;font-family:'Anton',sans-serif;letter-spacing:.002em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* dishes */
+#dishes{position:absolute;inset:0;z-index:4;pointer-events:none}
+.dish{position:absolute;left:0;top:0;will-change:transform}
+.dish .shd{position:absolute;border-radius:50%;background:rgba(92,48,14,.16);box-shadow:0 34px 60px rgba(92,48,14,.30),0 10px 20px rgba(92,48,14,.20)}
+.dish img{position:absolute;will-change:transform}
+.z6{z-index:6}
+/* card */
+#card{left:1173px;top:339px;width:312px;height:282px;border-radius:22px}
+.tabs{position:absolute;left:22px;top:15px;display:flex;gap:46px;font-weight:500;font-size:17px}
+.tabs button{padding:6px 0 12px;color:var(--muted)}.tabs button.on{color:var(--ink)}
+#ul{position:absolute;left:22px;top:45px;width:60px;height:3px;border-radius:2px;background:var(--accent);transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+#card hr{position:absolute;left:0;right:0;top:48px;border:0;height:1px;background:rgba(255,255,255,.6)}
+.cc{transition:opacity .25s linear}.cc.fade{opacity:0}
+#tile{position:absolute;left:21px;top:60px;width:59px;height:63px;border-radius:11px;background:linear-gradient(160deg,#F19347,#E2722A);box-shadow:0 8px 18px rgba(226,114,42,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#tile small{font-size:12px;font-weight:600;opacity:.95;margin-bottom:2px}
+#tile b{font-weight:600;font-size:21px;letter-spacing:-.02em}
+#cName{position:absolute;left:95px;top:67px;right:14px;font-weight:600;font-size:20.5px;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cRest{position:absolute;left:95px;top:97px;font-size:17.5px;color:var(--muted)}
+#cDesc{position:absolute;left:21px;top:141px;right:18px;font-size:15.8px;line-height:23.4px;color:#3b302a;height:70px;overflow:hidden}
+#cIng{position:absolute;left:21px;top:66px;right:16px;display:flex;flex-wrap:wrap;gap:8px}
+#cIng span{background:rgba(255,255,255,.55);border-radius:99px;padding:6px 12px;font-size:14.5px;font-weight:500}
+#likes{position:absolute;left:21px;top:220px;height:41px;border-radius:21px;padding:0 18px 0 14px;background:#F8E1BD;color:#E8761E;display:flex;align-items:center;gap:10px;font-weight:500;font-size:16px;white-space:nowrap}
+#likes svg{width:20px;height:20px;fill:#EE7A22}
+#call{position:absolute;right:21px;top:219px;width:43px;height:43px;border-radius:50%;background:rgba(226,220,213,.85);display:flex;align-items:center;justify-content:center}
+#call svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.7}
+/* rail */
+#rail{left:1185px;top:776px;width:330px;height:88px;border-radius:44px}
+#rail .ch{position:absolute;top:24px;width:34px;height:40px;display:flex;align-items:center;justify-content:center}
+#rail .ch svg{width:14px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#rail .th{position:absolute;top:11px;width:66px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:500;font-size:11.6px;color:#4a3d35;white-space:nowrap}
+#rail .th img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff}
+#ring{position:absolute;left:0;top:7px;width:56px;height:56px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 4px 14px rgba(232,131,58,.25);pointer-events:none}
+/* dock */
+#dock{left:20px;top:819px;width:302px;height:54px;border-radius:27px}
+#dock a{position:absolute;top:7px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#dock svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#dock a.on svg{stroke:var(--accent)}
+#dock a.on{background:radial-gradient(circle,rgba(248,190,130,.55),transparent 70%)}
+#dock a.w{background:rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(120,70,30,.12)}
+/* drawer */
+#drawer{position:fixed;inset:0;z-index:20;background:rgba(42,35,32,.35);display:flex;justify-content:flex-end}
+#drawer nav{width:min(360px,86vw);height:100%;background:var(--screen);padding:90px 34px 30px;display:flex;flex-direction:column;gap:6px}
+#drawer a{font-family:'Anton',sans-serif;font-size:40px;letter-spacing:.01em;padding:6px 0;border-bottom:1px solid rgba(42,35,32,.12)}
+#drawer p{margin-top:auto;color:var(--muted);line-height:1.6;font-size:15px}
+#drawer .x{position:absolute;right:22px;top:22px}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1)}
+body.m #card,body.m #rail,body.m #dock{transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="scene"><div id="frame"><div id="screen"></div></div></div>
+<div id="mwrap"><div id="mframe"></div></div>
+<div id="ui">
+  <a id="logo" class="ab rv" href="index.html"><img src="img/logo-tondo.webp" alt=""><span>IL SEGRETO DI PULCINELLA</span></a>
+  <button id="nS" class="ab rb rv" aria-label="Idioma / Lingua / Language"></button>
+  <button id="nM" class="ab rb rv" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <p id="eyebrow" class="ab rv"></p>
+  <div id="actions" class="ab rv"><a href="pizze.html"><span class="pl"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span><span data-i="a1"></span></a><span class="dv"></span><a href="tel:+34928318589"><svg class="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i="a2"></span></a></div>
+  <div id="scroll" class="ab rv"><i style="top:0"></i><i style="top:33px"></i><i style="top:66px"></i><i style="top:99px"></i></div>
+  <h1 class="sr" id="h1"></h1>
+  <div id="tLight" class="tl" aria-hidden="true"></div>
+  <div id="tHeavy" class="tl" aria-hidden="true"></div>
+  <div id="dishes"></div>
+  <div id="card" class="ab glass rv z6">
+    <div class="tabs"><button class="on" data-t="0" data-i="t1"></button><button data-t="1" data-i="t2"></button></div><span id="ul"></span><hr>
+    <div class="cc" id="cc">
+      <div id="pane0"><div id="tile"><small>€</small><b id="cPrice"></b></div><p id="cName"></p><p id="cRest">Il Segreto di Pulcinella</p><p id="cDesc"></p></div>
+      <div id="pane1" hidden><div id="cIng"></div></div>
+      <span id="likes"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.8 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6z"/></svg><span id="cBadge"></span></span>
+      <a id="call" href="tel:+34928318589" aria-label="Llamar"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    </div>
+  </div>
+  <div id="rail" class="ab glass rv z6"><button class="ch" style="left:1px" id="prev" aria-label="Anterior"><svg viewBox="0 0 14 22"><path d="M10 3 3 11l7 8"/></svg></button><span id="ring"></span><div id="thumbs"></div><button class="ch" style="right:0" id="next" aria-label="Siguiente"><svg viewBox="0 0 14 22"><path d="M4 3l7 8-7 8"/></svg></button></div>
+  <div id="dock" class="ab glass rv z6">
+    <a href="cucina.html" class="on" style="left:11px" aria-label="Cocina"><svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 8h3"/></svg></a>
+    <a href="pizze.html" style="left:71px" aria-label="Pizzas"><svg viewBox="0 0 24 24"><path d="M12 21 3 6c5-3 13-3 18 0z"/><path d="M5 9c4-2 10-2 14 0"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="14" r="1"/></svg></a>
+    <a href="menu.html#/menu/bevande" style="left:129px" aria-label="Bebidas"><svg viewBox="0 0 24 24"><path d="M5 4h14l-7 8zM12 12v8M8 20h8"/></svg></a>
+    <a href="menu.html#/contatti" style="left:187px" aria-label="Contacto"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
+    <a href="tel:+34928318589" class="w" style="left:246px" aria-label="Llamar"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  </div>
+</div>
+<div id="drawer" hidden><nav><button class="rb x" id="dx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="index.html" data-i="m0"></a><a href="cucina.html" data-i="m1"></a><a href="pizze.html" data-i="m2"></a><a href="menu.html#/menu" data-i="m3"></a><a href="menu.html#/contatti" data-i="m4"></a>
+  <p>Calle José Franchy Roca, 34<br>Las Palmas de Gran Canaria<br><a href="tel:+34928318589" style="font:inherit;border:0;padding:0;text-decoration:underline">+34 928 318 589</a><br>@ilsegretodipulcinellalpa</p></nav></div>
+<script>
+{
+/* ============ DATA (real menu of Il Segreto di Pulcinella) ============ */
+const DISHES=[{"slug": "partenopea", "n": "Partenopea", "short": "partenopea", "light": "Pizza", "heavy": "PARTENOPEA", "p": "16,90", "df": 0.9615384615384615, "d": {"it": "Salsiccia e friarielli, provola affumicata, crema di grana e taralli. La campionessa d’Europa.", "es": "Salchicha y friarielli, provola ahumada, crema de grana y taralli. La campeona de Europa.", "en": "Sausage and friarielli, smoked provola, grana cream and taralli. The European champion."}, "badge": {"it": "1° premio 2025", "es": "1.er premio 2025", "en": "1st prize 2025"}, "ing": {"it": ["Friarielli", "Salsiccia", "Provola affumicata", "Crema di grana", "Taralli", "Pepe nero"], "es": ["Friarielli", "Salchicha", "Provola ahumada", "Crema de grana", "Taralli", "Pimienta negra"], "en": ["Friarielli", "Sausage", "Smoked provola", "Grana cream", "Taralli", "Black pepper"]}}, {"slug": "carbonara", "n": "Carbonara", "short": "carbonara", "light": "Rigatoni", "heavy": "CARBONARA", "p": "13,50", "df": 0.6461538461538461, "d": {"it": "Rigatoni, guanciale croccante, tuorlo d’uovo, pecorino e pepe nero.", "es": "Rigatoni, guanciale crujiente, yema de huevo, pecorino y pimienta negra.", "en": "Rigatoni, crispy guanciale, egg yolk, pecorino and black pepper."}, "badge": {"it": "Un classico", "es": "Un clásico", "en": "A classic"}, "ing": {"it": ["Rigatoni", "Guanciale", "Tuorlo", "Pecorino", "Pepe nero"], "es": ["Rigatoni", "Guanciale", "Yema", "Pecorino", "Pimienta negra"], "en": ["Rigatoni", "Guanciale", "Egg yolk", "Pecorino", "Black pepper"]}}, {"slug": "fusilli-al-pistacchio", "n": "Fusilli al pistacchio", "short": "pistacchio", "light": "Fusilli", "heavy": "PISTACCHIO", "p": "15,50", "df": 0.7538461538461538, "d": {"it": "Fusilli fatti in casa, pesto di pistacchio, mortadella e stracciatella di burrata.", "es": "Fusilli caseros, pesto de pistacho, mortadela y stracciatella de burrata.", "en": "Homemade fusilli, pistachio pesto, mortadella and burrata stracciatella."}, "badge": {"it": "Pasta fatta in casa", "es": "Pasta casera", "en": "Homemade pasta"}, "ing": {"it": ["Fusilli", "Pesto di pistacchio", "Mortadella", "Stracciatella", "Granella"], "es": ["Fusilli", "Pesto de pistacho", "Mortadela", "Stracciatella", "Pistacho picado"], "en": ["Fusilli", "Pistachio pesto", "Mortadella", "Stracciatella", "Chopped pistachio"]}}, {"slug": "paccheri-ai-frutti-di-mare", "n": "Paccheri ai frutti di mare", "short": "paccheri", "light": "Paccheri", "heavy": "FRUTTI DI MARE", "p": "17,50", "df": 0.6846153846153846, "d": {"it": "Paccheri con cozze, calamari, gamberi, pomodorini e prezzemolo.", "es": "Paccheri con mejillones, calamar, langostinos, tomate cherry y perejil.", "en": "Paccheri with mussels, squid, prawns, cherry tomatoes and parsley."}, "badge": {"it": "Dal mare", "es": "Del mar", "en": "From the sea"}, "ing": {"it": ["Paccheri", "Cozze", "Calamari", "Gamberi", "Pomodorini"], "es": ["Paccheri", "Mejillones", "Calamar", "Langostinos", "Tomate cherry"], "en": ["Paccheri", "Mussels", "Squid", "Prawns", "Cherry tomatoes"]}}];
+const T={
+ a1:['Guarda le pizze','Ver las pizzas','See the pizzas'],a2:['Ordina','Pedir','Order'],t1:['Info','Info','Overview'],t2:['Ingredienti','Ingredientes','Ingredients'],
+ eb:['Pizzeria Trattoria Napoletana · Las Palmas','Pizzería Trattoria Napolitana · Las Palmas','Neapolitan Pizzeria Trattoria · Las Palmas'],
+ m0:['HOME','INICIO','HOME'],m1:['CUCINA','COCINA','KITCHEN'],m2:['PIZZE','PIZZAS','PIZZAS'],m3:['MENÙ','CARTA','MENU'],m4:['CONTATTI','CONTACTO','CONTACT']
+};
+const LANGS=['it','es','en'];let lang;try{lang=localStorage.getItem('pulc-lang')}catch(e){}
+if(!LANGS.includes(lang)){const n=(navigator.language||'es').slice(0,2);lang=LANGS.includes(n)?n:'es'}
+const tx=k=>T[k][LANGS.indexOf(lang)],L=o=>o[lang]||o.es;
+const $=s=>document.getElementById(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=DISHES.length;let cur=0,mode='';
+
+/* ============ title ============ */
+let FM=.8,capA=.72,FMs=.8;
+function metrics(){const c=document.createElement('canvas').getContext('2d');c.font='100px Anton';const m=c.measureText('H');
+  const as=m.fontBoundingBoxAscent/100,de=m.fontBoundingBoxDescent/100;FM=as+(1-(as+de))/2;capA=m.actualBoundingBoxAscent/100;
+  c.font='italic 100px "Instrument Serif"';const k=c.measureText('H');const a2=k.fontBoundingBoxAscent/100,d2=k.fontBoundingBoxDescent/100;FMs=a2+(1-(a2+d2))/2}
+const TT=()=>mode==='d'?{lx:179,ls:157,hx:399,hs:358,base:842,maxW:760,gap:38}:{lx:22,ls:64,hx:112,hs:150,base:572,maxW:266,gap:14};
+function setTitle(i,hidden){const d=DISHES[i],t=TT();
+  $('tLight').innerHTML=[...d.light].map(c=>`<span class="${hidden?'off':''}">${c===' '?'&nbsp;':c}</span>`).join('');
+  $('tHeavy').innerHTML=[...d.heavy].map(c=>`<span class="${hidden?'off':''}">${c===' '?'&nbsp;':c}</span>`).join('');
+  $('h1').textContent=d.light+' '+d.heavy;
+  const H=$('tHeavy');H.style.fontSize=t.hs+'px';H.style.left=t.hx+'px';let size=t.hs;
+  const w=H.getBoundingClientRect().width/scaleOf();if(w>t.maxW)size=t.hs*t.maxW/w;
+  H.style.fontSize=size+'px';H.style.top=(t.base-FM*size)+'px';
+  const capTop=t.base-capA*size;const Lt=$('tLight');Lt.style.fontSize=t.ls+'px';Lt.style.left=t.lx+'px';Lt.style.top=(capTop+t.gap-FMs*t.ls)+'px';
+  const sh=[];for(let k=0;k<16;k++){const a=k/16*2*Math.PI;sh.push(`${(Math.cos(a)*.045).toFixed(3)}em ${(Math.sin(a)*.045).toFixed(3)}em 0 #EFDFCC`)}sh.push('0 0 .01em #EFDFCC');Lt.style.textShadow=sh.join(',');
+}
+const letters=()=>[...$('tLight').children,...$('tHeavy').children];
+function eraseTitle(dur){const ls=letters();ls.slice().reverse().forEach((s,k)=>reduce?s.classList.add('off'):setTimeout(()=>s.classList.add('off'),dur*1000*k/Math.max(1,ls.length-1)))}
+function typeTitle(dur){const ls=letters();ls.forEach((s,k)=>reduce?s.classList.remove('off'):setTimeout(()=>s.classList.remove('off'),dur*1000*k/Math.max(1,ls.length-1)))}
+let scaleNow=1;const scaleOf=()=>scaleNow;
+
+/* ============ card / rail ============ */
+function setCard(i){const d=DISHES[i];$('cPrice').textContent=d.p;$('cName').textContent=d.n;$('cDesc').textContent=L(d.d);$('cBadge').textContent=L(d.badge);
+  $('cIng').innerHTML=L(d.ing).map(x=>`<span>${x}</span>`).join('')}
+const TX=[62,130,198,266];
+$('thumbs').innerHTML=DISHES.map((d,i)=>`<button class="th" style="left:${TX[i]-33}px" data-k="${i}" aria-label="${d.n}"><img src="img/d/${d.slug}.webp" alt=""><span>${d.short}</span></button>`).join('');
+let ringX=TX[0]-28;function ringTo(x){ringX=x;$('ring').style.transform=`translateX(${x}px)`}
+ringTo(TX[0]-28);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('ul').style.width=b.offsetWidth+'px';$('ul').style.transform=`translateX(${b.offsetLeft}px)`;$('pane0').hidden=b.dataset.t!=='0';$('pane1').hidden=b.dataset.t!=='1'});
+
+/* ============ dishes and motion ============ */
+const SL={d:{CUR:[783,318,273],PREV:[121,2,185],NEXT:[1534,92,180],OUTP:[-250,-235,185],OUTN:[1843,-215,180],INTRO:[-330,-330,273]},
+          m:{CUR:[195,294,138],PREV:[-34,168,84],NEXT:[424,168,84],OUTP:[-170,12,84],OUTN:[560,12,84],INTRO:[-180,-120,138]}};
+const CP={d:{curPrev:[400,345],prevOut:[-60,40],nextCur:[1300,250],outNext:[1763,-10],curNext:[1160,345],nextOut:[1723,-40],prevCur:[180,400],outPrev:[-120,0]},
+          m:{curPrev:[70,292],prevOut:[-110,112],nextCur:[330,302],outNext:[520,122],curNext:[320,292],nextOut:[500,112],prevCur:[60,302],outPrev:[-120,122]}};
+const E={inOut:t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,in3:t=>t*t*t,out3:t=>1-(1-t)**3,out4:t=>1-(1-t)**4,inOutS:t=>t<.5?2*t*t:1-(-2*t+2)**2/2};
+const els=DISHES.map(d=>{const w=document.createElement('div');w.className='dish';w.innerHTML=`<div class="shd"></div><img src="img/d/${d.slug}.webp" alt="${d.n}">`;$('dishes').append(w);return{w,img:w.querySelector('img'),shd:w.querySelector('.shd'),x:-9999,y:-9999,r:100,rot:0,d}});
+const RBASE=()=>SL[mode].CUR[2];
+function sizeDish(o){const R=RBASE(),box=2*R/o.d.df;o.img.style.width=o.img.style.height=box+'px';o.img.style.left=o.img.style.top=(-box/2)+'px';const s=2*R*.93;o.shd.style.cssText=`width:${s}px;height:${s}px;left:${-s/2}px;top:${-s/2}px`}
+function draw(o){o.w.style.transform=`translate3d(${o.x}px,${o.y}px,0) scale(${o.r/RBASE()})`;o.img.style.transform=`rotate(${o.rot}deg)`}
+function put(o,slot,rot=0){const s=SL[mode][slot];o.x=s[0];o.y=s[1];o.r=s[2];o.rot=rot;draw(o)}
+function tween(o,to,path,ease,dur,delay,drot,z){return new Promise(res=>{
+  const t0=performance.now()+delay*1000;let st=null;
+  const step=now=>{if(now<t0){requestAnimationFrame(step);return}
+    if(!st){st={x:o.x,y:o.y,r:o.r,rot:o.rot};if(z!=null)o.w.style.zIndex=z}
+    const s=SL[mode][to],c=CP[mode][path]||[(st.x+s[0])/2,(st.y+s[1])/2];
+    let t=reduce||dur<=0?1:Math.min(1,(now-t0)/(dur*1000)),e=E[ease](t);
+    const u=1-e;o.x=u*u*st.x+2*u*e*c[0]+e*e*s[0];o.y=u*u*st.y+2*u*e*c[1]+e*e*s[1];o.r=st.r+(s[2]-st.r)*e;o.rot=st.rot+drot*e;draw(o);
+    t<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)})}
+const k0=1.25;let busy=false,queue=[],auto=null,started=false;
+const mod=i=>(i%N+N)%N;
+function step(dir,sp=1){busy=true;const k=k0/sp,old=cur;cur=mod(cur+dir);
+  const C=els[old],P=els[mod(old-1)],X=els[mod(old+1)],Y=els[mod(old+2*dir)];
+  eraseTitle(.27*k);$('cc').classList.add('fade');
+  setTimeout(()=>{setTitle(cur,true)},.30*k*1000);
+  setTimeout(()=>{setCard(cur);$('cc').classList.remove('fade')},.73*k*1000);
+  setTimeout(()=>typeTitle(.30*k),.90*k*1000);
+  const rs=performance.now();const rFrom=ringX,rTo=TX[cur]-28;
+  (function rg(now){const t=Math.min(1,Math.max(0,(now-rs)/1000/k-.10)/.70);ringTo(rFrom+(rTo-rFrom)*E.inOutS(reduce?1:t));if(t<1&&!reduce)requestAnimationFrame(rg)})(rs);
+  let ps;
+  if(dir>0){ps=[tween(C,'PREV','curPrev','inOut',.85*k,0,-95,2),tween(P,'OUTP','prevOut','in3',.55*k,.05*k,-70,1),tween(X,'CUR','nextCur','out4',.73*k,.27*k,-95,3)];
+    const Z=els[mod(old+2)];if(Z!==P){put(Z,'OUTN',0);ps.push(tween(Z,'NEXT','outNext','out3',.70*k,.45*k,-70,1))}}
+  else{ps=[tween(C,'NEXT','curNext','inOut',.85*k,0,95,2),tween(X,'OUTN','nextOut','in3',.55*k,.05*k,70,1),tween(P,'CUR','prevCur','out4',.73*k,.27*k,95,3)];
+    const Z=els[mod(old-2)];if(Z!==X){put(Z,'OUTP',0);ps.push(tween(Z,'PREV','outPrev','out3',.70*k,.45*k,70,1))}}
+  document.querySelectorAll('#scroll i').forEach((d,j)=>d.classList.toggle('on',j===cur%4));
+  return Promise.all(ps).then(()=>new Promise(r=>setTimeout(r,Math.max(0,(1.20*k-1.15*k)*1000)))).then(()=>{busy=false;runQueue()});
+}
+function runQueue(){if(busy||!queue.length)return;const q=queue.shift();step(q.dir,q.sp)}
+function go(dir,sp){queue.push({dir,sp});runQueue()}
+function startAuto(){stopAuto();if(reduce)return;auto=setInterval(()=>{if(!document.hidden&&!busy&&!queue.length)go(1)},2.37*k0*1000)}
+function stopAuto(){clearInterval(auto)}
+let idle;function user(){stopAuto();clearTimeout(idle);idle=setTimeout(startAuto,5000)}
+$('next').onclick=()=>{user();go(1)};$('prev').onclick=()=>{user();go(-1)};
+document.querySelectorAll('#thumbs .th').forEach(b=>b.onclick=()=>{user();const t=+b.dataset.k;let d=mod(t-cur-(queue.reduce((a,q)=>a+q.dir,0)));if(!d)return;const dir=d<=N/2?1:-1;const n=dir>0?d:N-d;for(let i=0;i<n;i++)go(dir,n>1?1.6:1)});
+
+/* ============ language + drawer ============ */
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tx(e.dataset.i));$('nS').textContent=lang.toUpperCase();$('eyebrow').textContent=tx('eb');setCard(cur);setTitle(cur,false);const on=document.querySelector('.tabs .on');$('ul').style.width=on.offsetWidth+'px';$('ul').style.transform=`translateX(${on.offsetLeft}px)`}
+$('nS').onclick=()=>{lang=LANGS[(LANGS.indexOf(lang)+1)%3];try{localStorage.setItem('pulc-lang',lang)}catch(e){}applyLang()};
+$('nM').onclick=()=>{$('drawer').hidden=false};$('dx').onclick=()=>{$('drawer').hidden=true};$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').hidden=true};
+
+/* ============ layout (desktop "d" / phone "m") ============ */
+const POS={d:{logo:[40,26],nS:[1227,28],nM:[1281,28],eyebrow:[122,215],actions:[122,245],scroll:[21,370],card:[1173,339],rail:[1185,776],dock:[20,819]},
+           m:{logo:[22,16],nS:[290,18],nM:[338,18],eyebrow:[24,74],actions:[24,98],scroll:[366,318],card:[39,600],rail:[30,900],dock:[44,1003]}};
+function layout(){const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+  const m=(vw>=900&&vw/vh>=1.15&&vh>=520)?'d':'m';const changed=m!==mode;mode=m;document.body.classList.toggle('m',m==='m');
+  const ui=$('ui');
+  if(m==='d'){$('screen').append(ui);document.body.append($('logo'));const f=Math.min(.78,Math.max(.62,.62+(1440-vw)/416*.16));let s=Math.min(f*vw/1543,.8*vh/889);
+    const left=(vw-1543*s)/2,top=Math.max(20,vh*.45-889*s/2);$('frame').style.transform=`translate(${left}px,${top}px) scale(${s})`;scaleNow=s}
+  else{$('mframe').append(ui);ui.prepend($('logo'));const s=Math.min(vw/390,1.45);$('mframe').style.transform=`translateX(-50%) scale(${s})`;$('mframe').style.left='50%';$('mframe').style.transformOrigin='50% 0';$('mwrap').style.height=1075*s+'px';scaleNow=s}
+  for(const[id,[x,y]]of Object.entries(POS[m])){if(m==='d'&&id==='logo')continue;const e=$(id);e.style.left=x+'px';e.style.top=y+'px'}
+  $('logo').querySelector('span').style.display=m==='m'?'none':'';
+  $('actions').style.fontSize=m==='m'?'16px':'';$('eyebrow').style.fontSize=m==='m'?'15px':'';$('scroll').style.transform=m==='m'?'scale(.8)':'';
+  els.forEach(sizeDish);
+  if(changed&&started){put(els[cur],'CUR');put(els[mod(cur-1)],'PREV');put(els[mod(cur+1)],'NEXT');els.forEach((o,j)=>{if(![cur,mod(cur-1),mod(cur+1)].includes(j))put(o,'OUTN')})}
+  setTitle(cur,!started);
+}
+addEventListener('resize',layout);
+
+/* ============ intro ============ */
+const ready=Promise.race([Promise.all([document.fonts.load('100px Anton'),document.fonts.load('italic 100px "Instrument Serif"'),document.fonts.load('500 16px Figtree'),...els.map(o=>o.img.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,5000))]);
+ready.then(()=>{metrics();layout();applyLang();setTitle(0,true);started=true;
+  els.forEach(o=>put(o,'OUTN'));const C=els[0],P=els[N-1],X=els[1];
+  put(C,'INTRO',120);put(P,'OUTP',0);put(X,'OUTN',0);
+  const k=k0;tween(C,'CUR','prevCur','out3',.55*k,.25,-120,3);tween(P,'PREV','outPrev','out3',.6*k,.25+.3*k,40,2);tween(X,'NEXT','outNext','out3',.6*k,.25+.36*k,-40,2);
+  ['logo','nS','nM','eyebrow','actions','scroll','card','rail','dock'].forEach((id,i)=>reduce?$(id).classList.add('in'):setTimeout(()=>$(id).classList.add('in'),(.25+.27*k+i*.125*k)*1000));
+  setTimeout(()=>typeTitle(.14*k),(.25+.70*k)*1000);
+  document.querySelectorAll('#scroll i')[0].classList.add('on');
+  setTimeout(startAuto,(.25+1.2*k)*1000);
+});
+}
+</script>
+</body>
+</html>
